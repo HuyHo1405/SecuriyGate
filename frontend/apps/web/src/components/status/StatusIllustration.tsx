@@ -40,10 +40,11 @@ export function StatusIllustration({
 
       <div className="status-visual-phone-wrap">
         <Image
-          src="/illustrations/status-phone.png"
-          width={1111}
-          height={1730}
+          src="/illustrations/status-phone.webp"
+          width={386}
+          height={600}
           alt={altText}
+          priority
           unoptimized
           className="status-visual-phone"
         />

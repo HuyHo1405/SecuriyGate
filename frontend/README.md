@@ -14,15 +14,15 @@ frontend/
 ├── assets/                   # Nguồn tài nguyên thiết kế dùng chung (Brand, Fonts, Illustrations)
 │   ├── brand/                # SVG thương hiệu gốc (logo.svg, logo-text.svg, footer.svg)
 │   ├── fonts/                # Font chữ gốc (Extenda-30-Deca.otf)
-│   ├── illustrations/        # Nguồn SVG minh họa trích xuất runtime (404.svg)
-│   └── references/           # File mockup/spec tham khảo nội bộ (không deploy runtime)
+│   ├── illustrations/        # Tài nguyên minh họa runtime (status-phone.webp)
+│   └── references/           # File mockup/spec Canva tham khảo nội bộ (404.svg, design.svg, desktop-only.svg)
 ├── tokens/                   # Pure JSON Design Tokens 3 tầng (Single Source of Truth)
 │   ├── primitives/           # Tầng 1: màu sắc, typography, spacing, radius, border, breakpoints
 │   ├── semantic/             # Tầng 2: biến ngữ nghĩa Light/Dark & Responsive
-│   └── components/           # Tầng 3: 1 file JSON/component (button, badge, input, card, table, expand-card)
+│   └── components/           # Tầng 3: 1 file JSON/component (button, badge, input, card, table, expand-card, outline-minimap)
 ├── scripts/                  # Công cụ biên dịch tokens & đồng bộ assets
 │   ├── build-tokens.mjs      # Biên dịch JSON tokens -> src/generated/tokens.css & tokens-data.ts
-│   └── sync-assets.mjs       # Đồng bộ fonts, brand SVG & trích xuất status-phone.png -> public/
+│   └── sync-assets.mjs       # Đồng bộ fonts, brand SVG & illustrations -> public/
 ├── apps/
 │   ├── web/                  # Ứng dụng Web Quản trị / Giám sát cổng an ninh (Next.js 14)
 │   │   ├── Dockerfile        # Đóng gói standalone container phục vụ triển khai

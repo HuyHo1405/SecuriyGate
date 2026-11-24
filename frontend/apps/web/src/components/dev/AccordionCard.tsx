@@ -6,6 +6,7 @@ import { ChevronDown } from "lucide-react";
 export type AccordionTone = "teal-100" | "teal-500" | "teal-700";
 
 export interface AccordionCardProps {
+  id?: string;
   badge: string;
   tone: AccordionTone;
   title: string;
@@ -18,6 +19,7 @@ export interface AccordionCardProps {
 }
 
 export function AccordionCard({
+  id,
   badge,
   tone,
   title,
@@ -30,6 +32,7 @@ export function AccordionCard({
 }: AccordionCardProps) {
   return (
     <div
+      id={id}
       className={`swagger-card swagger-card--${tone} ${
         isOpen ? "swagger-card--open" : ""
       }`}

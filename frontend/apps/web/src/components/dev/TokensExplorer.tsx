@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -46,6 +46,7 @@ import {
   type ThemeMode,
 } from "@/components/theme";
 import { AccordionCard, type AccordionTone } from "./AccordionCard";
+import { OutlineMinimap, type OutlineMinimapItem } from "./OutlineMinimap";
 
 type ActiveTier = "primitives" | "semantic" | "components";
 
@@ -80,6 +81,7 @@ const TIER_CARD_IDS: Record<ActiveTier, readonly string[]> = {
     "comp-input",
     "comp-card-table",
     "comp-expand-card",
+    "comp-outline-minimap",
     "comp-status-visual",
   ],
 };
@@ -187,6 +189,53 @@ const DEMO_SAMPLE_LOGS = [
   },
 ];
 
+const DEMO_MINIMAP_SECTIONS: ReadonlyArray<{
+  id: string;
+  label: string;
+  level: 1 | 2 | 3;
+  badge?: string;
+  description: string;
+}> = [
+  {
+    id: "demo-mm-overview",
+    label: "1. Tổng quan cổng A",
+    level: 1,
+    badge: "CARD",
+    description: "Vạch dài cấp 1 (--comp-outline-minimap-bar-width-l1 = 24px)",
+  },
+  {
+    id: "demo-mm-alpr",
+    label: "1.1 Camera ALPR",
+    level: 2,
+    description: "Vạch trung bình cấp 2 (--comp-outline-minimap-bar-width-l2 = 16px)",
+  },
+  {
+    id: "demo-mm-alpr-rtsp",
+    label: "1.1.1 Luồng RTSP",
+    level: 3,
+    description: "Vạch ngắn cấp 3 (--comp-outline-minimap-bar-width-l3 = 12px)",
+  },
+  {
+    id: "demo-mm-rfid",
+    label: "1.2 Đầu đọc thẻ RFID",
+    level: 2,
+    description: "Mục con cấp 2 cùng cấp với Camera ALPR",
+  },
+  {
+    id: "demo-mm-logs",
+    label: "2. Nhật ký ra vào",
+    level: 1,
+    badge: "CARD",
+    description: "Khi active, vạch chuyển màu --brand-primary và giãn dài nổi bật",
+  },
+  {
+    id: "demo-mm-alerts",
+    label: "2.1 Cảnh báo chờ duyệt",
+    level: 2,
+    description: "Rê chuột vào thanh gạch để mở 1 khung tooltip gộp toàn bộ mục lục và bấm nhảy nhanh",
+  },
+];
+
 function matchesSearch(
   normalizedQuery: string,
   ...fields: Array<string | undefined>
@@ -232,6 +281,12 @@ export function TokensExplorer() {
     useState<StatusIllustrationVariant>("status-code");
   const [demoStatusCode, setDemoStatusCode] = useState<string>("404");
   const [themeMode, setThemeMode] = useState<ThemeMode>("light");
+  const [activeOutlineId, setActiveOutlineId] = useState<string>("");
+  const scrollLockUntilRef = useRef<number>(0);
+  const demoMinimapViewportRef = useRef<HTMLDivElement | null>(null);
+  const [demoMinimapActiveId, setDemoMinimapActiveId] =
+    useState<string>("demo-mm-overview");
+  const demoMinimapLockRef = useRef<number>(0);
 
   useEffect(() => {
     const syncTheme = (event?: Event) => {
@@ -533,14 +588,15 @@ export function TokensExplorer() {
 
   const filteredPrimTypoGroups = (
     [
-      ["Font Families", PRIMITIVE_TYPOGRAPHY.fontFamilies],
-      ["Font Sizes", PRIMITIVE_TYPOGRAPHY.fontSizes],
-      ["Font Weights", PRIMITIVE_TYPOGRAPHY.fontWeights],
-      ["Line Heights", PRIMITIVE_TYPOGRAPHY.lineHeights],
-      ["Letter Spacings", PRIMITIVE_TYPOGRAPHY.letterSpacings],
+      ["font-families", "Font Families", PRIMITIVE_TYPOGRAPHY.fontFamilies],
+      ["font-sizes", "Font Sizes", PRIMITIVE_TYPOGRAPHY.fontSizes],
+      ["font-weights", "Font Weights", PRIMITIVE_TYPOGRAPHY.fontWeights],
+      ["line-heights", "Line Heights", PRIMITIVE_TYPOGRAPHY.lineHeights],
+      ["letter-spacings", "Letter Spacings", PRIMITIVE_TYPOGRAPHY.letterSpacings],
     ] as const
   )
-    .map(([title, items]) => ({
+    .map(([slug, title, items]) => ({
+      slug,
       title,
       items: items.filter((item) =>
         matchesSearch(
@@ -768,6 +824,17 @@ export function TokensExplorer() {
     "collapsible",
     "swagger"
   );
+  const filteredOutlineMinimapTokens = filterComponentTokens(
+    COMPONENT_TOKENS["outline-minimap"],
+    "outline",
+    "minimap",
+    "outline-minimap",
+    "outline minimap",
+    "toc",
+    "scroll",
+    "tooltip",
+    "navigation"
+  );
   const showStatusVisualCard = matchesSearch(
     normalizedQuery,
     "status",
@@ -780,7 +847,7 @@ export function TokensExplorer() {
     "desktop-only",
     "exception",
     "phone",
-    "status-phone.png",
+    "status-phone.webp",
     "StatusIllustration",
     "StatusScreen"
   );
@@ -792,6 +859,7 @@ export function TokensExplorer() {
     filteredInputTokens.length > 0 ||
     filteredCardTableTokens.length > 0 ||
     filteredExpandCardTokens.length > 0 ||
+    filteredOutlineMinimapTokens.length > 0 ||
     showStatusVisualCard;
 
   const activeHasMatches =
@@ -800,6 +868,300 @@ export function TokensExplorer() {
       : activeTier === "semantic"
       ? semanticHasMatches
       : componentsHasMatches;
+
+  const outlineItems: OutlineMinimapItem[] = [];
+  if (activeTier === "primitives") {
+    if (filteredPrimitiveColors.length > 0) {
+      outlineItems.push({
+        id: "prim-colors",
+        label: "Colors",
+        level: 1,
+        badge: "COLORS",
+        meta: `${matchedPrimColorCount}`,
+      });
+      if (isCardOpen("prim-colors")) {
+        for (const group of filteredPrimitiveColors) {
+          outlineItems.push({
+            id: `prim-colors-${group.palette}`,
+            label: group.palette.toUpperCase(),
+            level: 2,
+            meta: `${group.shades.length}`,
+          });
+        }
+      }
+    }
+    if (filteredPrimTypoGroups.length > 0) {
+      outlineItems.push({
+        id: "prim-typo",
+        label: "Typography",
+        level: 1,
+        badge: "TYPO",
+        meta: `${matchedPrimTypoCount}`,
+      });
+      if (isCardOpen("prim-typo")) {
+        for (const group of filteredPrimTypoGroups) {
+          outlineItems.push({
+            id: `prim-typo-${group.slug}`,
+            label: group.title,
+            level: 2,
+            meta: `${group.items.length}`,
+          });
+        }
+      }
+    }
+    if (filteredPrimSpacings.length > 0) {
+      outlineItems.push({
+        id: "prim-space",
+        label: "Spacings",
+        level: 1,
+        badge: "SPACE",
+        meta: `${filteredPrimSpacings.length}`,
+      });
+    }
+    if (filteredPrimRadius.length > 0) {
+      outlineItems.push({
+        id: "prim-radius",
+        label: "Border Radius",
+        level: 1,
+        badge: "RADIUS",
+        meta: `${filteredPrimRadius.length}`,
+      });
+    }
+    if (filteredPrimBorders.length > 0) {
+      outlineItems.push({
+        id: "prim-border",
+        label: "Border Widths",
+        level: 1,
+        badge: "BORDER",
+        meta: `${filteredPrimBorders.length}`,
+      });
+    }
+    if (filteredPrimBreakpoints.length > 0) {
+      outlineItems.push({
+        id: "prim-breakpoints",
+        label: "Breakpoints",
+        level: 1,
+        badge: "BREAKPT",
+        meta: `${filteredPrimBreakpoints.length}`,
+      });
+    }
+  } else if (activeTier === "semantic") {
+    for (const { card, items } of filteredSemanticCards) {
+      outlineItems.push({
+        id: card.id,
+        label: card.title,
+        level: 1,
+        badge: card.badge,
+        meta: `${items.length}`,
+      });
+    }
+    if (filteredSemSpacingsGroups.length > 0) {
+      outlineItems.push({
+        id: "sem-spacings",
+        label: "Spacings",
+        level: 1,
+        badge: "SPACE",
+        meta: `${matchedSemSpacingCount}`,
+      });
+      if (isCardOpen("sem-spacings")) {
+        for (const { groupKey, groupLabel, items } of filteredSemSpacingsGroups) {
+          outlineItems.push({
+            id: `sem-spacings-${groupKey}`,
+            label: groupLabel,
+            level: 2,
+            meta: `${items.length}`,
+          });
+        }
+      }
+    }
+    if (filteredSemTypoGroups.length > 0) {
+      outlineItems.push({
+        id: "sem-typo",
+        label: "Typography",
+        level: 1,
+        badge: "TYPO",
+        meta: `${matchedSemTypoCount}`,
+      });
+      if (isCardOpen("sem-typo")) {
+        for (const { groupKey, groupLabel, items } of filteredSemTypoGroups) {
+          outlineItems.push({
+            id: `sem-typo-${groupKey}`,
+            label: groupLabel,
+            level: 2,
+            meta: `${items.length}`,
+          });
+        }
+      }
+    }
+  } else {
+    if (showBrandCard) {
+      outlineItems.push({
+        id: "comp-brand",
+        label: "Brand SVG",
+        level: 1,
+        badge: "BRAND",
+        meta: "3 SVG",
+      });
+    }
+    if (filteredButtonTokens.length > 0) {
+      outlineItems.push({
+        id: "comp-button",
+        label: "Buttons",
+        level: 1,
+        badge: "BUTTON",
+        meta: `${filteredButtonTokens.length}`,
+      });
+    }
+    if (filteredBadgeTokens.length > 0) {
+      outlineItems.push({
+        id: "comp-badge",
+        label: "Badges",
+        level: 1,
+        badge: "BADGE",
+        meta: `${filteredBadgeTokens.length}`,
+      });
+    }
+    if (filteredInputTokens.length > 0) {
+      outlineItems.push({
+        id: "comp-input",
+        label: "Inputs",
+        level: 1,
+        badge: "INPUT",
+        meta: `${filteredInputTokens.length}`,
+      });
+    }
+    if (filteredCardTableTokens.length > 0) {
+      outlineItems.push({
+        id: "comp-card-table",
+        label: "Cards & Table",
+        level: 1,
+        badge: "CARD+TBL",
+        meta: `${filteredCardTableTokens.length}`,
+      });
+    }
+    if (filteredExpandCardTokens.length > 0) {
+      outlineItems.push({
+        id: "comp-expand-card",
+        label: "Expand Card",
+        level: 1,
+        badge: "EXPAND",
+        meta: `${filteredExpandCardTokens.length}`,
+      });
+    }
+    if (filteredOutlineMinimapTokens.length > 0) {
+      outlineItems.push({
+        id: "comp-outline-minimap",
+        label: "Outline Minimap",
+        level: 1,
+        badge: "OUTLINE",
+        meta: `${filteredOutlineMinimapTokens.length}`,
+      });
+    }
+    if (showStatusVisualCard) {
+      outlineItems.push({
+        id: "comp-status-visual",
+        label: "Status & Error Visual",
+        level: 1,
+        badge: "STATUS",
+      });
+    }
+  }
+
+  const outlineItemsRef = useRef<readonly OutlineMinimapItem[]>(outlineItems);
+  outlineItemsRef.current = outlineItems;
+  const outlineIdsKey = outlineItems.map((item) => item.id).join("|");
+  const effectiveActiveOutlineId = outlineItems.some(
+    (item) => item.id === activeOutlineId
+  )
+    ? activeOutlineId
+    : outlineItems[0]?.id ?? "";
+
+  useEffect(() => {
+    if (outlineItemsRef.current.length === 0) return;
+
+    let rafId = 0;
+    const updateActiveFromScroll = () => {
+      if (Date.now() < scrollLockUntilRef.current) return;
+      const currentItems = outlineItemsRef.current;
+      if (currentItems.length === 0) return;
+
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
+      if (nearBottom) {
+        const last = currentItems[currentItems.length - 1];
+        if (last) setActiveOutlineId(last.id);
+        return;
+      }
+
+      let nextActive = currentItems[0]?.id ?? "";
+      for (const item of currentItems) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= 130) {
+          nextActive = item.id;
+        }
+      }
+      setActiveOutlineId(nextActive);
+    };
+
+    const onScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateActiveFromScroll);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [activeTier, outlineIdsKey]);
+
+  const handleSelectOutlineItem = (item: OutlineMinimapItem) => {
+    setActiveOutlineId(item.id);
+    scrollLockUntilRef.current = Date.now() + 650;
+    setOpenTiers((prev) => ({ ...prev, [activeTier]: true }));
+    if (item.level === 1) {
+      setOpenCards((prev) => ({ ...prev, [item.id]: true }));
+    }
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(item.id);
+        el?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  };
+
+  const handleDemoMinimapSelect = (item: OutlineMinimapItem) => {
+    setDemoMinimapActiveId(item.id);
+    demoMinimapLockRef.current = Date.now() + 500;
+    const viewport = demoMinimapViewportRef.current;
+    const target = document.getElementById(item.id);
+    if (!viewport || !target) return;
+    const vpRect = viewport.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    viewport.scrollTo({
+      top: targetRect.top - vpRect.top + viewport.scrollTop - 12,
+      behavior: "smooth",
+    });
+  };
+
+  const handleDemoMinimapScroll = () => {
+    if (Date.now() < demoMinimapLockRef.current) return;
+    const viewport = demoMinimapViewportRef.current;
+    if (!viewport) return;
+    const vpTop = viewport.getBoundingClientRect().top;
+    let nextId = DEMO_MINIMAP_SECTIONS[0]?.id ?? "";
+    for (const sec of DEMO_MINIMAP_SECTIONS) {
+      const el = document.getElementById(sec.id);
+      if (!el) continue;
+      if (el.getBoundingClientRect().top - vpTop <= 48) {
+        nextId = sec.id;
+      }
+    }
+    setDemoMinimapActiveId(nextId);
+  };
 
   return (
     <div className="portal-shell">
@@ -963,6 +1325,7 @@ export function TokensExplorer() {
                   <>
                     {filteredPrimitiveColors.length > 0 && (
                       <AccordionCard
+                        id="prim-colors"
                         badge="COLORS"
                         tone="teal-100"
                         title="Colors"
@@ -985,7 +1348,12 @@ export function TokensExplorer() {
                       >
                         <div className="palette-groups">
                           {filteredPrimitiveColors.map((group) => (
-                            <div key={group.palette} className="palette-row">
+                            <div
+                              key={group.palette}
+                              id={`prim-colors-${group.palette}`}
+                              data-toc-target
+                              className="palette-row"
+                            >
                               <div className="palette-label type-label-base">
                                 {group.palette}
                               </div>
@@ -1051,6 +1419,7 @@ export function TokensExplorer() {
 
                     {filteredPrimTypoGroups.length > 0 && (
                       <AccordionCard
+                        id="prim-typo"
                         badge="TYPO"
                         tone="teal-100"
                         title="Typography"
@@ -1064,8 +1433,13 @@ export function TokensExplorer() {
                         onToggle={() => toggleCard("prim-typo")}
                       >
                         <div className="prim-typo-grid">
-                          {filteredPrimTypoGroups.map(({ title, items }) => (
-                            <div key={title} className="prim-typo-card">
+                          {filteredPrimTypoGroups.map(({ slug, title, items }) => (
+                            <div
+                              key={slug}
+                              id={`prim-typo-${slug}`}
+                              data-toc-target
+                              className="prim-typo-card"
+                            >
                               <h2 className="type-label-base">{title}</h2>
                               <div>
                                 {items.map((item) => (
@@ -1096,6 +1470,7 @@ export function TokensExplorer() {
 
                     {filteredPrimSpacings.length > 0 && (
                       <AccordionCard
+                        id="prim-space"
                         badge="SPACE"
                         tone="teal-100"
                         title="Spacings"
@@ -1136,6 +1511,7 @@ export function TokensExplorer() {
 
                     {filteredPrimRadius.length > 0 && (
                       <AccordionCard
+                        id="prim-radius"
                         badge="RADIUS"
                         tone="teal-100"
                         title="Border Radius"
@@ -1178,6 +1554,7 @@ export function TokensExplorer() {
 
                     {filteredPrimBorders.length > 0 && (
                       <AccordionCard
+                        id="prim-border"
                         badge="BORDER"
                         tone="teal-100"
                         title="Border Widths"
@@ -1217,6 +1594,7 @@ export function TokensExplorer() {
 
                     {filteredPrimBreakpoints.length > 0 && (
                       <AccordionCard
+                        id="prim-breakpoints"
                         badge="BREAKPT"
                         tone="teal-100"
                         title="Breakpoints"
@@ -1266,6 +1644,7 @@ export function TokensExplorer() {
                     {filteredSemanticCards.map(({ card, totalCount, items }) => (
                       <AccordionCard
                         key={card.id}
+                        id={card.id}
                         badge={card.badge}
                         tone="teal-500"
                         title={card.title}
@@ -1285,6 +1664,7 @@ export function TokensExplorer() {
 
                     {filteredSemSpacingsGroups.length > 0 && (
                       <AccordionCard
+                        id="sem-spacings"
                         badge="SPACE"
                         tone="teal-500"
                         title="Spacings (Proximity & Layout)"
@@ -1299,7 +1679,12 @@ export function TokensExplorer() {
                       >
                         {filteredSemSpacingsGroups.map(
                           ({ groupKey, groupLabel, items }) => (
-                            <div key={groupKey} className="palette-row">
+                            <div
+                              key={groupKey}
+                              id={`sem-spacings-${groupKey}`}
+                              data-toc-target
+                              className="palette-row"
+                            >
                               <h2 className="palette-label type-label-base">
                                 {groupLabel}
                               </h2>
@@ -1370,6 +1755,7 @@ export function TokensExplorer() {
 
                     {filteredSemTypoGroups.length > 0 && (
                       <AccordionCard
+                        id="sem-typo"
                         badge="TYPO"
                         tone="teal-500"
                         title="Typography"
@@ -1384,7 +1770,12 @@ export function TokensExplorer() {
                       >
                         {filteredSemTypoGroups.map(
                           ({ groupKey, groupLabel, items }) => (
-                            <div key={groupKey} className="palette-row">
+                            <div
+                              key={groupKey}
+                              id={`sem-typo-${groupKey}`}
+                              data-toc-target
+                              className="palette-row"
+                            >
                               <h2 className="palette-label type-label-base">
                                 {groupLabel}
                               </h2>
@@ -1446,6 +1837,7 @@ export function TokensExplorer() {
                   <>
                     {showBrandCard && (
                       <AccordionCard
+                        id="comp-brand"
                         badge="BRAND"
                         tone="teal-700"
                         title="Brand SVG"
@@ -1508,6 +1900,7 @@ export function TokensExplorer() {
 
                     {filteredButtonTokens.length > 0 && (
                       <AccordionCard
+                        id="comp-button"
                         badge="BUTTON"
                         tone="teal-700"
                         title="Buttons"
@@ -1596,6 +1989,7 @@ export function TokensExplorer() {
 
                     {filteredBadgeTokens.length > 0 && (
                       <AccordionCard
+                        id="comp-badge"
                         badge="BADGE"
                         tone="teal-700"
                         title="Badges"
@@ -1668,6 +2062,7 @@ export function TokensExplorer() {
 
                     {filteredInputTokens.length > 0 && (
                       <AccordionCard
+                        id="comp-input"
                         badge="INPUT"
                         tone="teal-700"
                         title="Inputs"
@@ -1763,6 +2158,7 @@ export function TokensExplorer() {
 
                     {filteredCardTableTokens.length > 0 && (
                       <AccordionCard
+                        id="comp-card-table"
                         badge="CARD+TBL"
                         tone="teal-700"
                         title="Cards & Table"
@@ -1849,6 +2245,7 @@ export function TokensExplorer() {
 
                     {filteredExpandCardTokens.length > 0 && (
                       <AccordionCard
+                        id="comp-expand-card"
                         badge="EXPAND"
                         tone="teal-700"
                         title="Expand Card"
@@ -1943,12 +2340,86 @@ export function TokensExplorer() {
                       </AccordionCard>
                     )}
 
+                    {filteredOutlineMinimapTokens.length > 0 && (
+                      <AccordionCard
+                        id="comp-outline-minimap"
+                        badge="OUTLINE"
+                        tone="teal-700"
+                        title="Outline Minimap"
+                        pathHint="--comp-outline-minimap-*"
+                        countLabel={
+                          hasQuery
+                            ? `${filteredOutlineMinimapTokens.length}/${COMPONENT_TOKENS["outline-minimap"].length} tokens`
+                            : `${COMPONENT_TOKENS["outline-minimap"].length} tokens`
+                        }
+                        previewColors={[
+                          "--comp-outline-minimap-bar-bg",
+                          "--comp-outline-minimap-bar-bg-active",
+                          "--comp-outline-minimap-tooltip-item-active-bg",
+                        ]}
+                        isOpen={isCardOpen("comp-outline-minimap")}
+                        onToggle={() => toggleCard("comp-outline-minimap")}
+                      >
+                        <div className="component-stage component-stage--col">
+                          <div className="demo-minimap-stage">
+                            <div
+                              ref={demoMinimapViewportRef}
+                              className="demo-minimap-viewport"
+                              onScroll={handleDemoMinimapScroll}
+                              aria-label="Khung nội dung minh họa Outline Minimap"
+                            >
+                              {DEMO_MINIMAP_SECTIONS.map((sec) => (
+                                <section
+                                  key={sec.id}
+                                  id={sec.id}
+                                  className={`demo-minimap-section ${
+                                    sec.level === 2
+                                      ? "demo-minimap-section--l2"
+                                      : sec.level === 3
+                                      ? "demo-minimap-section--l3"
+                                      : ""
+                                  }`.trim()}
+                                >
+                                  <div className="demo-minimap-section-head">
+                                    <span className="type-label-base">
+                                      {sec.label}
+                                    </span>
+                                    <span className="mono-code">
+                                      level={sec.level}
+                                    </span>
+                                  </div>
+                                  <p className="type-label-caption">
+                                    {sec.description}
+                                  </p>
+                                </section>
+                              ))}
+                            </div>
+
+                            <OutlineMinimap
+                              items={DEMO_MINIMAP_SECTIONS.map((sec) => ({
+                                id: sec.id,
+                                label: sec.label,
+                                level: sec.level,
+                                badge: sec.badge,
+                              }))}
+                              activeId={demoMinimapActiveId}
+                              onSelect={handleDemoMinimapSelect}
+                              placement="inline"
+                              ariaLabel="Demo Outline Minimap"
+                            />
+                          </div>
+                        </div>
+                        {renderMappingTable(filteredOutlineMinimapTokens)}
+                      </AccordionCard>
+                    )}
+
                     {showStatusVisualCard && (
                       <AccordionCard
+                        id="comp-status-visual"
                         badge="STATUS"
                         tone="teal-700"
                         title="Status & Error Visual"
-                        pathHint="components/status/* • /illustrations/status-phone.png"
+                        pathHint="components/status/* • /illustrations/status-phone.webp"
                         countLabel="status-code + desktop-only"
                         previewColors={[
                           "--brand-primary",
@@ -2029,19 +2500,19 @@ export function TokensExplorer() {
                         <div className="status-demo-meta">
                           <div className="status-demo-asset-preview">
                             <Image
-                              src="/illustrations/status-phone.png"
-                              width={1111}
-                              height={1730}
+                              src="/illustrations/status-phone.webp"
+                              width={386}
+                              height={600}
                               alt="Asset điện thoại tách rời có nền trắng lót dưới dấu chấm than vàng"
                               unoptimized
                               className="status-demo-asset-thumb"
                             />
                             <div>
                               <div className="type-label-base">
-                                /illustrations/status-phone.png
+                                /illustrations/status-phone.webp
                               </div>
                               <div className="mono-code">
-                                1111×1730 • nền trắng lót dưới dấu ! vàng
+                                386×600 WebP • nền trắng lót dưới dấu ! vàng
                               </div>
                             </div>
                           </div>
@@ -2063,6 +2534,14 @@ export function TokensExplorer() {
           )}
         </section>
       </main>
+
+      <OutlineMinimap
+        items={outlineItems}
+        activeId={effectiveActiveOutlineId}
+        onSelect={handleSelectOutlineItem}
+        placement="fixed"
+        ariaLabel={`Mục lục nhanh ${currentTierMeta.label}`}
+      />
 
       <BrandFooter />
     </div>

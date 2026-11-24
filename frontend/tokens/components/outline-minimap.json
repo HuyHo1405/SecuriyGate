@@ -1,0 +1,24 @@
+{
+  "outline-minimap": {
+    "bar-bg": { "value": "{border.default}", "type": "color", "description": "Màu vạch gạch mặc định của các mục chưa chọn" },
+    "bar-bg-hover": { "value": "{text.muted}", "type": "color", "description": "Màu vạch gạch khi di chuột qua" },
+    "bar-bg-active": { "value": "{brand.primary}", "type": "color", "description": "Màu vạch gạch của mục đang hoạt động (active)" },
+    "bar-width-l1": { "value": "{space.6}", "type": "space", "description": "Độ dài vạch gạch cấp 1 — Card chính (24px)" },
+    "bar-width-l2": { "value": "{space.4}", "type": "space", "description": "Độ dài vạch gạch cấp 2 — Nhóm con trong Card (16px)" },
+    "bar-width-l3": { "value": "{space.3}", "type": "space", "description": "Độ dài vạch gạch cấp 3 — Mục con sâu hơn (12px)" },
+    "bar-width-active": { "value": "{space.8}", "type": "space", "description": "Độ dài vạch gạch cấp 1 khi đang active (32px)" },
+    "bar-thickness": { "value": "{borderWidth.2}", "type": "borderWidth", "description": "Độ dày chuẩn của mỗi vạch gạch ngang (2px)" },
+    "bar-radius": { "value": "{borderRadius.full}", "type": "borderRadius", "description": "Bo tròn hai đầu của vạch gạch (pill)" },
+    "item-gap": { "value": "{space.2}", "type": "space", "description": "Khoảng cách dọc giữa các vạch gạch mục lục (8px)" },
+    "tooltip-bg": { "value": "{surface.default}", "type": "color", "description": "Nền khung tooltip gộp mục lục khi di chuột" },
+    "tooltip-fg": { "value": "{text.primary}", "type": "color", "description": "Chữ chính của từng mục trong khung tooltip gộp" },
+    "tooltip-muted-fg": { "value": "{text.body}", "type": "color", "description": "Chữ phụ/mục con và metadata trong khung tooltip gộp" },
+    "tooltip-item-hover-bg": { "value": "{surface.muted}", "type": "color", "description": "Nền mục trong khung tooltip khi di chuột qua" },
+    "tooltip-item-active-bg": { "value": "{brand.primary-subtle}", "type": "color", "description": "Nền mục đang hoạt động (active) trong khung tooltip" },
+    "tooltip-item-active-fg": { "value": "{text.brand}", "type": "color", "description": "Màu chữ mục đang hoạt động (active) trong khung tooltip" },
+    "tooltip-border": { "value": "{border.default}", "type": "color", "description": "Viền mảnh bao quanh khung tooltip gộp" },
+    "tooltip-radius": { "value": "{borderRadius.md}", "type": "borderRadius", "description": "Bo góc của khung tooltip gộp" },
+    "tooltip-padding": { "value": "{space.2}", "type": "space", "description": "Khoảng đệm bên trong khung tooltip gộp" },
+    "focus-ring": { "value": "{border.focus}", "type": "color", "description": "Viền focus truy cập bàn phím cho từng vạch và mục trong tooltip" }
+  }
+}

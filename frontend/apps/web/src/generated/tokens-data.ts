@@ -85,7 +85,7 @@ export interface SemanticTypographyToken {
   description: string;
 }
 
-export type ComponentTokenGroup = "button" | "badge" | "input" | "card" | "table" | "expand-card";
+export type ComponentTokenGroup = "button" | "badge" | "input" | "card" | "table" | "expand-card" | "outline-minimap";
 
 export interface ComponentToken {
   group: string;
@@ -2120,6 +2120,228 @@ export const COMPONENT_TOKENS: Record<ComponentTokenGroup, ComponentToken[]> = {
       "resolvedValue": "20px",
       "type": "space",
       "description": "Khoảng đệm nội dung bên trong phần thân khi mở rộng"
+    }
+  ],
+  "outline-minimap": [
+    {
+      "group": "outline-minimap",
+      "name": "bar-bg",
+      "token": "outline-minimap.bar-bg",
+      "cssVar": "--comp-outline-minimap-bar-bg",
+      "reference": "{border.default}",
+      "primitiveRef": "{neutral.300}",
+      "resolvedValue": "#D1CFD7",
+      "type": "color",
+      "description": "Màu vạch gạch mặc định của các mục chưa chọn"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "bar-bg-hover",
+      "token": "outline-minimap.bar-bg-hover",
+      "cssVar": "--comp-outline-minimap-bar-bg-hover",
+      "reference": "{text.muted}",
+      "primitiveRef": "{neutral.500}",
+      "resolvedValue": "#6E6B73",
+      "type": "color",
+      "description": "Màu vạch gạch khi di chuột qua"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "bar-bg-active",
+      "token": "outline-minimap.bar-bg-active",
+      "cssVar": "--comp-outline-minimap-bar-bg-active",
+      "reference": "{brand.primary}",
+      "primitiveRef": "{teal.500}",
+      "resolvedValue": "#0E7C6B",
+      "type": "color",
+      "description": "Màu vạch gạch của mục đang hoạt động (active)"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "bar-width-l1",
+      "token": "outline-minimap.bar-width-l1",
+      "cssVar": "--comp-outline-minimap-bar-width-l1",
+      "reference": "{space.6}",
+      "primitiveRef": "{space.6}",
+      "resolvedValue": "24px",
+      "type": "space",
+      "description": "Độ dài vạch gạch cấp 1 — Card chính (24px)"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "bar-width-l2",
+      "token": "outline-minimap.bar-width-l2",
+      "cssVar": "--comp-outline-minimap-bar-width-l2",
+      "reference": "{space.4}",
+      "primitiveRef": "{space.4}",
+      "resolvedValue": "16px",
+      "type": "space",
+      "description": "Độ dài vạch gạch cấp 2 — Nhóm con trong Card (16px)"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "bar-width-l3",
+      "token": "outline-minimap.bar-width-l3",
+      "cssVar": "--comp-outline-minimap-bar-width-l3",
+      "reference": "{space.3}",
+      "primitiveRef": "{space.3}",
+      "resolvedValue": "12px",
+      "type": "space",
+      "description": "Độ dài vạch gạch cấp 3 — Mục con sâu hơn (12px)"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "bar-width-active",
+      "token": "outline-minimap.bar-width-active",
+      "cssVar": "--comp-outline-minimap-bar-width-active",
+      "reference": "{space.8}",
+      "primitiveRef": "{space.8}",
+      "resolvedValue": "32px",
+      "type": "space",
+      "description": "Độ dài vạch gạch cấp 1 khi đang active (32px)"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "bar-thickness",
+      "token": "outline-minimap.bar-thickness",
+      "cssVar": "--comp-outline-minimap-bar-thickness",
+      "reference": "{borderWidth.2}",
+      "primitiveRef": "{borderWidth.2}",
+      "resolvedValue": "2px",
+      "type": "borderWidth",
+      "description": "Độ dày chuẩn của mỗi vạch gạch ngang (2px)"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "bar-radius",
+      "token": "outline-minimap.bar-radius",
+      "cssVar": "--comp-outline-minimap-bar-radius",
+      "reference": "{borderRadius.full}",
+      "primitiveRef": "{borderRadius.full}",
+      "resolvedValue": "9999px",
+      "type": "borderRadius",
+      "description": "Bo tròn hai đầu của vạch gạch (pill)"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "item-gap",
+      "token": "outline-minimap.item-gap",
+      "cssVar": "--comp-outline-minimap-item-gap",
+      "reference": "{space.2}",
+      "primitiveRef": "{space.2}",
+      "resolvedValue": "8px",
+      "type": "space",
+      "description": "Khoảng cách dọc giữa các vạch gạch mục lục (8px)"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "tooltip-bg",
+      "token": "outline-minimap.tooltip-bg",
+      "cssVar": "--comp-outline-minimap-tooltip-bg",
+      "reference": "{surface.default}",
+      "primitiveRef": "{neutral.0}",
+      "resolvedValue": "#FFFFFF",
+      "type": "color",
+      "description": "Nền khung tooltip gộp mục lục khi di chuột"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "tooltip-fg",
+      "token": "outline-minimap.tooltip-fg",
+      "cssVar": "--comp-outline-minimap-tooltip-fg",
+      "reference": "{text.primary}",
+      "primitiveRef": "{neutral.900}",
+      "resolvedValue": "#292727",
+      "type": "color",
+      "description": "Chữ chính của từng mục trong khung tooltip gộp"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "tooltip-muted-fg",
+      "token": "outline-minimap.tooltip-muted-fg",
+      "cssVar": "--comp-outline-minimap-tooltip-muted-fg",
+      "reference": "{text.body}",
+      "primitiveRef": "{neutral.700}",
+      "resolvedValue": "#403E42",
+      "type": "color",
+      "description": "Chữ phụ/mục con và metadata trong khung tooltip gộp"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "tooltip-item-hover-bg",
+      "token": "outline-minimap.tooltip-item-hover-bg",
+      "cssVar": "--comp-outline-minimap-tooltip-item-hover-bg",
+      "reference": "{surface.muted}",
+      "primitiveRef": "{neutral.100}",
+      "resolvedValue": "#F1F0F4",
+      "type": "color",
+      "description": "Nền mục trong khung tooltip khi di chuột qua"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "tooltip-item-active-bg",
+      "token": "outline-minimap.tooltip-item-active-bg",
+      "cssVar": "--comp-outline-minimap-tooltip-item-active-bg",
+      "reference": "{brand.primary-subtle}",
+      "primitiveRef": "{teal.100}",
+      "resolvedValue": "#D9F2ED",
+      "type": "color",
+      "description": "Nền mục đang hoạt động (active) trong khung tooltip"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "tooltip-item-active-fg",
+      "token": "outline-minimap.tooltip-item-active-fg",
+      "cssVar": "--comp-outline-minimap-tooltip-item-active-fg",
+      "reference": "{text.brand}",
+      "primitiveRef": "{teal.700}",
+      "resolvedValue": "#095A4E",
+      "type": "color",
+      "description": "Màu chữ mục đang hoạt động (active) trong khung tooltip"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "tooltip-border",
+      "token": "outline-minimap.tooltip-border",
+      "cssVar": "--comp-outline-minimap-tooltip-border",
+      "reference": "{border.default}",
+      "primitiveRef": "{neutral.300}",
+      "resolvedValue": "#D1CFD7",
+      "type": "color",
+      "description": "Viền mảnh bao quanh khung tooltip gộp"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "tooltip-radius",
+      "token": "outline-minimap.tooltip-radius",
+      "cssVar": "--comp-outline-minimap-tooltip-radius",
+      "reference": "{borderRadius.md}",
+      "primitiveRef": "{borderRadius.md}",
+      "resolvedValue": "4px",
+      "type": "borderRadius",
+      "description": "Bo góc của khung tooltip gộp"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "tooltip-padding",
+      "token": "outline-minimap.tooltip-padding",
+      "cssVar": "--comp-outline-minimap-tooltip-padding",
+      "reference": "{space.2}",
+      "primitiveRef": "{space.2}",
+      "resolvedValue": "8px",
+      "type": "space",
+      "description": "Khoảng đệm bên trong khung tooltip gộp"
+    },
+    {
+      "group": "outline-minimap",
+      "name": "focus-ring",
+      "token": "outline-minimap.focus-ring",
+      "cssVar": "--comp-outline-minimap-focus-ring",
+      "reference": "{border.focus}",
+      "primitiveRef": "{teal.500}",
+      "resolvedValue": "#0E7C6B",
+      "type": "color",
+      "description": "Viền focus truy cập bàn phím cho từng vạch và mục trong tooltip"
     }
   ]
 };

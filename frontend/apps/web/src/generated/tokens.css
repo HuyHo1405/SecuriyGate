@@ -211,6 +211,26 @@
   --comp-expand-card-header-padding-y: var(--space-3);
   --comp-expand-card-header-padding-x: var(--space-4);
   --comp-expand-card-body-padding: var(--space-5);
+  --comp-outline-minimap-bar-bg: var(--border-default);
+  --comp-outline-minimap-bar-bg-hover: var(--text-muted);
+  --comp-outline-minimap-bar-bg-active: var(--brand-primary);
+  --comp-outline-minimap-bar-width-l1: var(--space-6);
+  --comp-outline-minimap-bar-width-l2: var(--space-4);
+  --comp-outline-minimap-bar-width-l3: var(--space-3);
+  --comp-outline-minimap-bar-width-active: var(--space-8);
+  --comp-outline-minimap-bar-thickness: var(--border-width-2);
+  --comp-outline-minimap-bar-radius: var(--radius-full);
+  --comp-outline-minimap-item-gap: var(--space-2);
+  --comp-outline-minimap-tooltip-bg: var(--surface-default);
+  --comp-outline-minimap-tooltip-fg: var(--text-primary);
+  --comp-outline-minimap-tooltip-muted-fg: var(--text-body);
+  --comp-outline-minimap-tooltip-item-hover-bg: var(--surface-muted);
+  --comp-outline-minimap-tooltip-item-active-bg: var(--brand-primary-subtle);
+  --comp-outline-minimap-tooltip-item-active-fg: var(--text-brand);
+  --comp-outline-minimap-tooltip-border: var(--border-default);
+  --comp-outline-minimap-tooltip-radius: var(--radius-md);
+  --comp-outline-minimap-tooltip-padding: var(--space-2);
+  --comp-outline-minimap-focus-ring: var(--border-focus);
 }
 
 [data-theme="dark"] {

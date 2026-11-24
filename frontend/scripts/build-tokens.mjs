@@ -28,7 +28,7 @@ const colorsSem = readJson("semantic/colors.json");
 const typographySem = readJson("semantic/typography.json");
 const spacingsSem = readJson("semantic/spacings.json");
 
-const COMPONENT_GROUP_ORDER = ["button", "badge", "input", "card", "table", "expand-card"];
+const COMPONENT_GROUP_ORDER = ["button", "badge", "input", "card", "table", "expand-card", "outline-minimap"];
 
 function loadComponentTokens() {
   const componentsDir = path.join(tokensDir, "components");
