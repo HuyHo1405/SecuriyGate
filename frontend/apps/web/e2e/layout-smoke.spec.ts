@@ -503,6 +503,12 @@ for (const theme of THEMES) {
     await mobileToggle.click();
     await expect(mobileToggle).toHaveAttribute("aria-expanded", "true");
     await expect(mobileDrawer).toBeVisible();
+    await expect
+      .poll(async () => {
+        const box = await mobileDrawer.boundingBox();
+        return box ? Math.round(box.x) : -999;
+      })
+      .toBe(0);
     await expect(
       mobileDrawer.getByRole("link", { name: "Đăng nhập" })
     ).toBeVisible();
