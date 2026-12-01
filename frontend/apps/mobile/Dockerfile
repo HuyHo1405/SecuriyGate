@@ -2,7 +2,7 @@
 # Dockerfile cho Mobile (Flutter Android Build Environment)
 # Dùng để: Build APK / App Bundle hoặc chạy Test trong môi trường Docker đồng nhất
 # ==============================================================================
-FROM ubuntu:22.04
+FROM ubuntu:26.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 
