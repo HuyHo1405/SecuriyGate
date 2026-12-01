@@ -1,7 +1,7 @@
 # ==========================================
 # Stage 1: Build JAR with Maven & JDK 21
 # ==========================================
-FROM eclipse-temurin:21-jdk-alpine AS builder
+FROM eclipse-temurin:25-jdk-alpine AS builder
 
 WORKDIR /app
 
@@ -21,7 +21,7 @@ RUN ./mvnw clean package -DskipTests -B
 # ==========================================
 # Stage 2: Minimal Runtime JRE 21
 # ==========================================
-FROM eclipse-temurin:21-jre-alpine AS runner
+FROM eclipse-temurin:25-jre-alpine AS runner
 
 WORKDIR /app
 
