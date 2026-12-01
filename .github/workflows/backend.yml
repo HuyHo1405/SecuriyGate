@@ -59,7 +59,7 @@ jobs:
 
       - name: Build Docker Image
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: ./backend
           push: false # Đổi thành true khi cấu hình DockerHub Token
