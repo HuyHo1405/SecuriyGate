@@ -2,9 +2,15 @@
   "table": {
     "header-bg": { "value": "{surface.muted}", "type": "color", "description": "Nền tiêu đề cột bảng dữ liệu" },
     "header-fg": { "value": "{text.primary}", "type": "color", "description": "Chữ tiêu đề cột bảng dữ liệu" },
+    "header-border": { "value": "{border.default}", "type": "color", "description": "Đường kẻ dưới hàng tiêu đề cột bảng" },
     "row-bg": { "value": "{surface.default}", "type": "color", "description": "Nền mặc định của từng dòng dữ liệu" },
     "row-hover-bg": { "value": "{surface.canvas}", "type": "color", "description": "Nền dòng bảng khi di chuột qua" },
     "border": { "value": "{border.subtle}", "type": "color", "description": "Đường kẻ phân tách giữa các dòng bảng" },
-    "radius": { "value": "{borderRadius.sm}", "type": "borderRadius", "description": "Bo góc khung bao bảng" }
+    "radius": { "value": "{borderRadius.sm}", "type": "borderRadius", "description": "Bo góc khung bao bảng" },
+    "cell-padding-x": { "value": "{space.4}", "type": "space", "description": "Khoảng đệm ngang bên trong ô bảng" },
+    "cell-padding-y": { "value": "{space.3}", "type": "space", "description": "Khoảng đệm dọc bên trong ô bảng" },
+    "empty-padding-y": { "value": "{space.8}", "type": "space", "description": "Khoảng đệm dọc cho ô trạng thái bảng rỗng" },
+    "empty-padding-x": { "value": "{space.6}", "type": "space", "description": "Khoảng đệm ngang cho ô trạng thái bảng rỗng" },
+    "empty-gap": { "value": "{space.2}", "type": "space", "description": "Khoảng cách giữa tiêu đề và mô tả trong trạng thái bảng rỗng" }
   }
 }

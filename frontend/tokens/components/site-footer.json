@@ -1,0 +1,17 @@
+{
+  "site-footer": {
+    "bg": { "value": "{surface.default}", "type": "color", "description": "Nền tổng thể của chân trang cổng thông tin" },
+    "border-top": { "value": "{brand.primary}", "type": "color", "description": "Đường viền nhấn màu thương hiệu ở mép trên footer" },
+    "divider": { "value": "{border.subtle}", "type": "color", "description": "Đường kẻ phân tách tiêu đề cột liên kết và metadata bản quyền" },
+    "heading-fg": { "value": "{text.primary}", "type": "color", "description": "Màu chữ tiêu đề của 3 cột điều hướng chân trang" },
+    "link-fg": { "value": "{text.body}", "type": "color", "description": "Màu chữ mặc định của các liên kết chân trang" },
+    "link-hover-bg": { "value": "{brand.primary-subtle}", "type": "color", "description": "Nền nhấn nhẹ khi di chuột qua liên kết chân trang" },
+    "link-hover-fg": { "value": "{text.brand}", "type": "color", "description": "Màu chữ thương hiệu khi di chuột qua liên kết chân trang" },
+    "focus-ring": { "value": "{border.focus}", "type": "color", "description": "Viền focus truy cập bàn phím cho logo và liên kết chân trang" },
+    "radius-sm": { "value": "{borderRadius.sm}", "type": "borderRadius", "description": "Bo góc nhỏ của vùng nhấn logo chân trang" },
+    "padding-x": { "value": "{layout.page-x}", "type": "space", "description": "Khoảng đệm ngang hai bên lưới 12 cột của footer" },
+    "padding-y": { "value": "{layout.page-y}", "type": "space", "description": "Khoảng đệm dọc trên/dưới của lưới nội dung footer" },
+    "gap": { "value": "{proximity.inline}", "type": "space", "description": "Khoảng cách cột lưới và khoảng cách giữa các liên kết trong cột" }
+  }
+}
+

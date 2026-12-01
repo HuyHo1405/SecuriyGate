@@ -4,7 +4,7 @@
             "value": { "fontFamily": "{fontFamilies.display}", "fontSize": "{fontSizes.5xl}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.none}", "letterSpacing": "{letterSpacings.wide}" },
             "mobile": { "fontSize": "{fontSizes.3xl}" },
             "type": "typography",
-            "description": "Wordmark thương hiệu (THEN-CHOT) hoặc tiêu đề nhận diện siêu hẹp viết in hoa"
+            "description": "Wordmark thương hiệu (Rural-Safe) hoặc tiêu đề nhận diện siêu hẹp viết in hoa"
         },
         "hero": {
             "value": { "fontFamily": "{fontFamilies.display}", "fontSize": "{fontSizes.4xl}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.none}", "letterSpacing": "{letterSpacings.wide}" },
@@ -15,7 +15,7 @@
         "tagline": {
             "value": { "fontFamily": "{fontFamilies.display}", "fontSize": "{fontSizes.xs}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.none}", "letterSpacing": "{letterSpacings.widest}" },
             "type": "typography",
-            "description": "Khẩu hiệu thương hiệu giãn chữ rộng (ví dụ: THEN CÀI XÓM ẤP đặt trên thanh ngang brand.primary)"
+            "description": "Khẩu hiệu thương hiệu giãn chữ rộng (ví dụ: RURAL PUBLIC ORDER PORTAL đặt trên thanh ngang brand.primary)"
         }
     },
     "heading": {

@@ -10,16 +10,31 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "test": "turbo run test",
+    "lint": "turbo run lint --filter=!mobile && npm run lint:css && npm run tokens:check",
+    "lint:css": "stylelint \"apps/web/src/**/*.css\" \"packages/ui/src/**/*.css\"",
+    "tokens:check": "node scripts/build-tokens.mjs --check && node scripts/check-css-tokens.mjs && node scripts/check-token-purpose.mjs --strict-p0",
+    "typecheck": "turbo run typecheck --filter=!mobile",
+    "test": "turbo run test --filter=!mobile",
+    "test:coverage": "turbo run test:coverage --filter=!mobile",
+    "test:ui": "npm --workspace=web run test:ui",
+    "ci": "npm run lint && npm run typecheck && npm run test && npm run build -- --filter=web && npm run test:ui",
     "clean": "turbo run clean",
     "tokens:build": "node scripts/build-tokens.mjs",
+    "tokens:purpose": "node scripts/check-token-purpose.mjs",
     "assets:sync": "node scripts/sync-assets.mjs",
     "design:sync": "npm run tokens:build && npm run assets:sync"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.3.3",
+    "stylelint": "^16.10.0",
     "turbo": "^2.1.2",
-    "prettier": "^3.3.3"
+    "vitest": "^5.1.2"
   },
   "packageManager": "npm@10.8.2"
 }

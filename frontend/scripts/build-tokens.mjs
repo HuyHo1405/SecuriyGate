@@ -11,6 +11,7 @@ const generatedDir = path.join(frontendRoot, "apps", "web", "src", "generated");
 const outputCssFile = path.join(generatedDir, "tokens.css");
 const outputDataFile = path.join(generatedDir, "tokens-data.ts");
 const fontSrc = path.join(assetsDir, "fonts", "Extenda-30-Deca.otf");
+const isCheckMode = process.argv.includes("--check");
 
 function readJson(relPath) {
   const fullPath = path.join(tokensDir, relPath);
@@ -28,7 +29,49 @@ const colorsSem = readJson("semantic/colors.json");
 const typographySem = readJson("semantic/typography.json");
 const spacingsSem = readJson("semantic/spacings.json");
 
-const COMPONENT_GROUP_ORDER = ["button", "badge", "input", "card", "table", "expand-card", "outline-minimap"];
+const COMPONENT_GROUP_ORDER = [
+  "button",
+  "badge",
+  "input",
+  "card",
+  "table",
+  "expand-card",
+  "outline-minimap",
+  "site-header",
+  "site-footer",
+];
+const VALID_ALLOWED_PROPS = new Set([
+  "padding",
+  "padding-x",
+  "padding-y",
+  "margin",
+  "margin-x",
+  "margin-y",
+  "gap",
+  "gap-x",
+  "gap-y",
+]);
+
+function assertTokenType(token, context) {
+  if (!token || typeof token.type !== "string" || token.type.trim() === "") {
+    throw new Error(`Missing or invalid "type" field at ${context}`);
+  }
+}
+
+function validateAllowedProps(allowedProps, context) {
+  if (allowedProps === undefined) return undefined;
+  if (!Array.isArray(allowedProps) || allowedProps.length === 0) {
+    throw new Error(`Invalid "allowedProps" (must be non-empty array) at ${context}`);
+  }
+  for (const prop of allowedProps) {
+    if (typeof prop !== "string" || !VALID_ALLOWED_PROPS.has(prop)) {
+      throw new Error(
+        `Unknown allowedProps entry "${prop}" at ${context}. Allowed: ${[...VALID_ALLOWED_PROPS].join(", ")}`
+      );
+    }
+  }
+  return allowedProps;
+}
 
 function loadComponentTokens() {
   const componentsDir = path.join(tokensDir, "components");
@@ -136,6 +179,7 @@ for (const [palette, shades] of Object.entries(colorsPrim)) {
   for (const [shade, token] of Object.entries(shades)) {
     const varName = `--color-${palette}-${shade}`;
     const refKey = `${palette}.${shade}`;
+    assertTokenType(token, `primitives/colors.${refKey}`);
     refToCssVar.set(refKey, `var(${varName})`);
     refToResolved.set(refKey, token.value);
     refToPrimitiveRef.set(refKey, `{${refKey}}`);
@@ -163,6 +207,7 @@ const primitiveTypographyData = {
 for (const [key, token] of Object.entries(typographyPrim.fontFamilies)) {
   const varName = `--font-${key}`;
   const refKey = `fontFamilies.${key}`;
+  assertTokenType(token, `primitives/typography.${refKey}`);
   const cssValue = fontFallbacks[key] || `'${token.value}', sans-serif`;
   refToCssVar.set(refKey, `var(${varName})`);
   refToResolved.set(refKey, token.value);
@@ -187,6 +232,7 @@ for (const [groupKey, cssPrefix, entries] of typographyScales) {
   for (const [key, token] of Object.entries(entries)) {
     const varName = `--${cssPrefix}-${key}`;
     const refKey = `${groupKey}.${key}`;
+    assertTokenType(token, `primitives/typography.${refKey}`);
     refToCssVar.set(refKey, `var(${varName})`);
     refToResolved.set(refKey, token.value);
     refToPrimitiveRef.set(refKey, `{${refKey}}`);
@@ -206,6 +252,7 @@ const primitiveSpacingsData = [];
 for (const [key, token] of Object.entries(spacingsPrim.space)) {
   const varName = `--space-${key}`;
   const refKey = `space.${key}`;
+  assertTokenType(token, `primitives/spacings.${refKey}`);
   refToCssVar.set(refKey, `var(${varName})`);
   refToResolved.set(refKey, token.value);
   refToPrimitiveRef.set(refKey, `{${refKey}}`);
@@ -217,6 +264,7 @@ const primitiveBorderRadiusData = [];
 for (const [key, token] of Object.entries(borderRadiusPrim.borderRadius)) {
   const varName = `--radius-${key}`;
   const refKey = `borderRadius.${key}`;
+  assertTokenType(token, `primitives/border-radius.${refKey}`);
   refToCssVar.set(refKey, `var(${varName})`);
   refToResolved.set(refKey, token.value);
   refToPrimitiveRef.set(refKey, `{${refKey}}`);
@@ -228,6 +276,7 @@ const primitiveBorderWidthsData = [];
 for (const [key, token] of Object.entries(borderWidthsPrim.borderWidth)) {
   const varName = `--border-width-${key}`;
   const refKey = `borderWidth.${key}`;
+  assertTokenType(token, `primitives/border-widths.${refKey}`);
   refToCssVar.set(refKey, `var(${varName})`);
   refToResolved.set(refKey, token.value);
   refToPrimitiveRef.set(refKey, `{${refKey}}`);
@@ -241,6 +290,7 @@ const primitiveBreakpointsData = [];
 for (const [key, token] of Object.entries(breakpointsPrim.breakpoint)) {
   const varName = `--breakpoint-${key}`;
   const refKey = `breakpoint.${key}`;
+  assertTokenType(token, `primitives/breakpoints.${refKey}`);
   rootLines.push(`  ${varName}: ${token.value};`);
   primitiveBreakpointsData.push({
     key,
@@ -271,6 +321,7 @@ for (const [group, entries] of Object.entries(colorsSem)) {
     const varName = `--${group}-${name}`;
     const refKey = `${group}.${name}`;
     const ctx = `semantic/colors.${refKey}`;
+    assertTokenType(token, ctx);
     const cssRef = resolveToCssVar(token.value, ctx);
     const literalVal = resolveToLiteral(token.value, ctx);
     const primRef = resolvePrimitiveRef(token.value, ctx);
@@ -313,11 +364,15 @@ for (const [group, entries] of Object.entries(spacingsSem)) {
     const varName = `--space-${group}-${name}`;
     const refKey = `${group}.${name}`;
     const ctx = `semantic/spacings.${refKey}`;
+    assertTokenType(token, ctx);
+    const allowedProps = validateAllowedProps(token.allowedProps, ctx);
     const cssRef = resolveToCssVar(token.value, ctx);
     const literalVal = resolveToLiteral(token.value, ctx);
+    const primRef = resolvePrimitiveRef(token.value, ctx);
 
     refToCssVar.set(refKey, `var(${varName})`);
     refToResolved.set(refKey, literalVal);
+    refToPrimitiveRef.set(refKey, primRef);
 
     rootLines.push(`  ${varName}: ${cssRef};`);
 
@@ -338,6 +393,7 @@ for (const [group, entries] of Object.entries(spacingsSem)) {
       reference: token.value,
       resolvedValue: literalVal,
       ...(mobileReference ? { mobileReference, mobileResolvedValue } : {}),
+      ...(allowedProps ? { allowedProps } : {}),
       description: token.description || "",
     });
   }
@@ -436,6 +492,7 @@ for (const [group, { sourceFile, entries }] of componentGroupEntries) {
     const varName = `--comp-${group}-${name}`;
     const refKey = `${group}.${name}`;
     const ctx = `${sourceFile}:${refKey}`;
+    assertTokenType(token, ctx);
     const cssRef = resolveToCssVar(token.value, ctx);
     const literalVal = resolveToLiteral(token.value, ctx);
     const primRef = resolvePrimitiveRef(token.value, ctx);
@@ -485,9 +542,11 @@ const mobileResponsiveBlock =
 
 const cssOutput = `${banner}${fontFaceBlock}:root {\n  color-scheme: light;\n${rootLines.join("\n")}\n}\n\n${darkThemeBlock}${classLines.join("\n")}${mobileResponsiveBlock}`;
 
-fs.mkdirSync(path.dirname(outputCssFile), { recursive: true });
-fs.writeFileSync(outputCssFile, cssOutput, "utf8");
-console.log(`Generated ${path.relative(frontendRoot, outputCssFile)} (${cssOutput.length} bytes)`);
+if (!isCheckMode) {
+  fs.mkdirSync(path.dirname(outputCssFile), { recursive: true });
+  fs.writeFileSync(outputCssFile, cssOutput, "utf8");
+  console.log(`Generated ${path.relative(frontendRoot, outputCssFile)} (${cssOutput.length} bytes)`);
+}
 
 /* =========================================================
  * TYPED TOKENS DATA MODULE (tokens-data.ts)
@@ -563,6 +622,7 @@ export interface SemanticSpacingToken {
   resolvedValue: string;
   mobileReference?: string;
   mobileResolvedValue?: string;
+  allowedProps?: string[];
   description: string;
 }
 
@@ -617,6 +677,38 @@ const tsOutput = [
   `export const COMPONENT_TOKENS: Record<ComponentTokenGroup, ComponentToken[]> = ${JSON.stringify(componentTokensData, null, 2)};\n`,
 ].join("\n");
 
-fs.mkdirSync(path.dirname(outputDataFile), { recursive: true });
-fs.writeFileSync(outputDataFile, tsOutput, "utf8");
-console.log(`Generated ${path.relative(frontendRoot, outputDataFile)} (${tsOutput.length} bytes)`);
+if (isCheckMode) {
+  const normalizeEol = (text) => text.replace(/\r\n/g, "\n");
+  const expectedFiles = [
+    { filePath: outputCssFile, expected: cssOutput },
+    { filePath: outputDataFile, expected: tsOutput },
+  ];
+
+  const driftErrors = [];
+  for (const { filePath, expected } of expectedFiles) {
+    const relPath = path.relative(frontendRoot, filePath);
+    if (!fs.existsSync(filePath)) {
+      driftErrors.push(`Missing generated file: ${relPath}`);
+      continue;
+    }
+    const actual = normalizeEol(fs.readFileSync(filePath, "utf8"));
+    if (actual !== normalizeEol(expected)) {
+      driftErrors.push(`Outdated generated file: ${relPath}`);
+    }
+  }
+
+  if (driftErrors.length > 0) {
+    console.error("Design token drift detected:");
+    for (const err of driftErrors) {
+      console.error(`  - ${err}`);
+    }
+    console.error("Run `npm run tokens:build` in frontend/ to regenerate.");
+    process.exit(1);
+  }
+
+  console.log("Tokens are up to date.");
+} else {
+  fs.mkdirSync(path.dirname(outputDataFile), { recursive: true });
+  fs.writeFileSync(outputDataFile, tsOutput, "utf8");
+  console.log(`Generated ${path.relative(frontendRoot, outputDataFile)} (${tsOutput.length} bytes)`);
+}

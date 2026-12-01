@@ -1,0 +1,32 @@
+{
+  "root": true,
+  "extends": ["@repo/eslint-config/next"],
+  "overrides": [
+    {
+      "files": ["src/app/**/*.{ts,tsx}", "src/components/**/*.{ts,tsx}"],
+      "excludedFiles": ["src/app/dev/**", "src/components/dev/**"],
+      "rules": {
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": "JSXAttribute[name.name='style'] Literal[value=/^(#[0-9a-fA-F]{3,8}|(rgb|rgba|hsl|hsla)\\()/i]",
+            "message": "Do not hardcode colors in inline style props; use Design Tokens or @repo/ui components."
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/app/**/*.{ts,tsx}"],
+      "excludedFiles": ["src/app/dev/**"],
+      "rules": {
+        "no-restricted-syntax": [
+          "warn",
+          {
+            "selector": "JSXOpeningElement[name.name=/^(button|input|select)$/]",
+            "message": "Prefer Button, Input, or Select from @repo/ui instead of raw HTML form/action elements in pages."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@
     "accent-top": { "value": "{brand.accent}", "type": "color", "description": "Thanh nhấn màu vàng hổ phách cho card nổi bật" },
     "accent-primary": { "value": "{brand.primary}", "type": "color", "description": "Thanh nhấn màu thương hiệu chính cho panel chính" },
     "radius": { "value": "{borderRadius.md}", "type": "borderRadius", "description": "Bo góc chuẩn của card" },
-    "padding": { "value": "{space.6}", "type": "space", "description": "Khoảng đệm nội dung trong card" }
+    "padding": { "value": "{layout.card-padding}", "type": "space", "description": "Khoảng đệm nội dung trong card" },
+    "padding-sm": { "value": "{space.4}", "type": "space", "description": "Khoảng đệm gọn bên trong card kích thước nhỏ" }
   }
 }

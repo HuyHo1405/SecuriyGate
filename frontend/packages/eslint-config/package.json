@@ -7,8 +7,14 @@
   "files": [
     "index.js",
     "base.js",
-    "next.js"
+    "next.js",
+    "react.js"
   ],
+  "dependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint-plugin-react-hooks": "^4.6.2"
+  },
   "devDependencies": {
     "eslint": "^8.57.0"
   }

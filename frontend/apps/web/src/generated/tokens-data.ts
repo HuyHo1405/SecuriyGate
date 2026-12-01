@@ -61,6 +61,7 @@ export interface SemanticSpacingToken {
   resolvedValue: string;
   mobileReference?: string;
   mobileResolvedValue?: string;
+  allowedProps?: string[];
   description: string;
 }
 
@@ -85,7 +86,7 @@ export interface SemanticTypographyToken {
   description: string;
 }
 
-export type ComponentTokenGroup = "button" | "badge" | "input" | "card" | "table" | "expand-card" | "outline-minimap";
+export type ComponentTokenGroup = "button" | "badge" | "input" | "card" | "table" | "expand-card" | "outline-minimap" | "site-header" | "site-footer";
 
 export interface ComponentToken {
   group: string;
@@ -694,7 +695,7 @@ export const SEMANTIC_COLORS: Record<SemanticColorGroup, SemanticColorToken[]> =
       "resolvedValue": "#0E7C6B",
       "darkReference": "{teal.400}",
       "darkResolvedValue": "#22B39B",
-      "description": "Màu thương hiệu chính THEN-CHOT (#0E7C6B - CTA button, thanh điều hướng, logo, điểm nhấn chủ đạo)"
+      "description": "Màu thương hiệu chính Rural-Safe (#0E7C6B - CTA button, thanh điều hướng, logo, điểm nhấn chủ đạo)"
     },
     {
       "group": "brand",
@@ -796,6 +797,28 @@ export const SEMANTIC_COLORS: Record<SemanticColorGroup, SemanticColorToken[]> =
       "darkReference": "{neutral.50}",
       "darkResolvedValue": "#F8F7FA",
       "description": "Nền đảo ngược tương phản cao (tooltip, khối tối/sáng đảo chiều)"
+    },
+    {
+      "group": "surface",
+      "name": "overlay",
+      "token": "surface.overlay",
+      "cssVar": "--surface-overlay",
+      "reference": "{neutral.1000}",
+      "resolvedValue": "#000000",
+      "darkReference": "{neutral.1000}",
+      "darkResolvedValue": "#000000",
+      "description": "Lớp phủ đen làm mờ nền phía sau mega-menu, modal hoặc drawer (dùng chung #000000 cho cả chế độ Sáng & Tối, kết hợp opacity)"
+    },
+    {
+      "group": "surface",
+      "name": "brand-bar",
+      "token": "surface.brand-bar",
+      "cssVar": "--surface-brand-bar",
+      "reference": "{teal.700}",
+      "resolvedValue": "#095A4E",
+      "darkReference": "{neutral.900}",
+      "darkResolvedValue": "#292727",
+      "description": "Nền thanh tiện ích phụ / sub-bar: màu thương hiệu Rural-Safe Teal (#095A4E) ở chế độ Sáng và xám than tối (#292727) ở chế độ Tối"
     }
   ],
   "text": [
@@ -875,6 +898,39 @@ export const SEMANTIC_COLORS: Record<SemanticColorGroup, SemanticColorToken[]> =
       "darkReference": "{teal.300}",
       "darkResolvedValue": "#4FD1BD",
       "description": "Chữ nhấn màu thương hiệu trên nền sáng/tối hoặc brand.primary-subtle"
+    },
+    {
+      "group": "text",
+      "name": "on-brand-bar",
+      "token": "text.on-brand-bar",
+      "cssVar": "--text-on-brand-bar",
+      "reference": "{neutral.0}",
+      "resolvedValue": "#FFFFFF",
+      "darkReference": "{neutral.50}",
+      "darkResolvedValue": "#F8F7FA",
+      "description": "Chữ chính độ tương phản cao đặt trên nền surface.brand-bar (đạt chuẩn WCAG AAA)"
+    },
+    {
+      "group": "text",
+      "name": "on-brand-bar-muted",
+      "token": "text.on-brand-bar-muted",
+      "cssVar": "--text-on-brand-bar-muted",
+      "reference": "{neutral.300}",
+      "resolvedValue": "#D1CFD7",
+      "darkReference": "{neutral.400}",
+      "darkResolvedValue": "#A3A0A8",
+      "description": "Chữ phụ, đồng hồ, nút breadcrumb cha và ký tự phân tách trên nền surface.brand-bar (xám nhạt #D1CFD7 ở Sáng, xám trung #A3A0A8 ở Tối — đạt chuẩn WCAG AA)"
+    },
+    {
+      "group": "text",
+      "name": "on-brand-bar-accent",
+      "token": "text.on-brand-bar-accent",
+      "cssVar": "--text-on-brand-bar-accent",
+      "reference": "{amber.300}",
+      "resolvedValue": "#F5C469",
+      "darkReference": "{teal.300}",
+      "darkResolvedValue": "#4FD1BD",
+      "description": "Chữ nhấn khi hover và breadcrumb trang hiện tại trên nền surface.brand-bar (vàng hổ phách ở Sáng, xanh thương hiệu sáng ở Tối — đạt chuẩn WCAG AA/AAA)"
     }
   ],
   "border": [
@@ -902,6 +958,17 @@ export const SEMANTIC_COLORS: Record<SemanticColorGroup, SemanticColorToken[]> =
     },
     {
       "group": "border",
+      "name": "strong",
+      "token": "border.strong",
+      "cssVar": "--border-strong",
+      "reference": "{neutral.500}",
+      "resolvedValue": "#6E6B73",
+      "darkReference": "{neutral.400}",
+      "darkResolvedValue": "#A3A0A8",
+      "description": "Viền nhấn mạnh khi hover hoặc phân tách rõ (button outline hover, active border)"
+    },
+    {
+      "group": "border",
       "name": "focus",
       "token": "border.focus",
       "cssVar": "--border-focus",
@@ -910,6 +977,17 @@ export const SEMANTIC_COLORS: Record<SemanticColorGroup, SemanticColorToken[]> =
       "darkReference": "{teal.300}",
       "darkResolvedValue": "#4FD1BD",
       "description": "Viền khi đang focus hoặc trạng thái được chọn (active/focus ring)"
+    },
+    {
+      "group": "border",
+      "name": "on-brand-bar",
+      "token": "border.on-brand-bar",
+      "cssVar": "--border-on-brand-bar",
+      "reference": "{teal.500}",
+      "resolvedValue": "#0E7C6B",
+      "darkReference": "{neutral.700}",
+      "darkResolvedValue": "#403E42",
+      "description": "Viền đáy và vạch phân tách đặt trên nền surface.brand-bar (xanh teal ở Sáng, xám than ở Tối)"
     }
   ],
   "status": [
@@ -945,6 +1023,17 @@ export const SEMANTIC_COLORS: Record<SemanticColorGroup, SemanticColorToken[]> =
       "darkReference": "{red.900}",
       "darkResolvedValue": "#3B1518",
       "description": "Nền tag/alert trạng thái lỗi, nguy hiểm hoặc từ chối truy cập"
+    },
+    {
+      "group": "status",
+      "name": "danger-solid-bg",
+      "token": "status.danger-solid-bg",
+      "cssVar": "--status-danger-solid-bg",
+      "reference": "{red.700}",
+      "resolvedValue": "#B91C1C",
+      "darkReference": "{red.300}",
+      "darkResolvedValue": "#F87171",
+      "description": "Nền đậm trạng thái nguy hiểm cho nút cảnh báo khi hover/nhấn (đi kèm text.inverse)"
     },
     {
       "group": "status",
@@ -1006,6 +1095,15 @@ export const SEMANTIC_COLORS: Record<SemanticColorGroup, SemanticColorToken[]> =
 
 export const SEMANTIC_SPACINGS: Record<SemanticSpacingGroup, SemanticSpacingToken[]> = {
   "proximity": [
+    {
+      "group": "proximity",
+      "name": "tight",
+      "token": "proximity.tight",
+      "cssVar": "--space-proximity-tight",
+      "reference": "{space.1}",
+      "resolvedValue": "4px",
+      "description": "Khoảng cách rất khít giữa nhãn, icon nhỏ hoặc tiêu đề và mô tả phụ trong cùng phần tử (4px)"
+    },
     {
       "group": "proximity",
       "name": "inline",
@@ -1084,7 +1182,26 @@ export const SEMANTIC_SPACINGS: Record<SemanticSpacingGroup, SemanticSpacingToke
       "resolvedValue": "24px",
       "mobileReference": "{space.4}",
       "mobileResolvedValue": "16px",
+      "allowedProps": [
+        "padding-x",
+        "margin-x"
+      ],
       "description": "Khoảng đệm lề ngang hai bên của khung chứa toàn trang"
+    },
+    {
+      "group": "layout",
+      "name": "page-y",
+      "token": "layout.page-y",
+      "cssVar": "--space-layout-page-y",
+      "reference": "{space.8}",
+      "resolvedValue": "32px",
+      "mobileReference": "{space.6}",
+      "mobileResolvedValue": "24px",
+      "allowedProps": [
+        "padding-y",
+        "margin-y"
+      ],
+      "description": "Khoảng đệm lề dọc trên/dưới của khung nội dung chính toàn trang"
     },
     {
       "group": "layout",
@@ -1095,6 +1212,9 @@ export const SEMANTIC_SPACINGS: Record<SemanticSpacingGroup, SemanticSpacingToke
       "resolvedValue": "32px",
       "mobileReference": "{space.6}",
       "mobileResolvedValue": "24px",
+      "allowedProps": [
+        "gap"
+      ],
       "description": "Khoảng cách tách biệt giữa các vùng/section độc lập trên cùng trang"
     },
     {
@@ -1106,6 +1226,9 @@ export const SEMANTIC_SPACINGS: Record<SemanticSpacingGroup, SemanticSpacingToke
       "resolvedValue": "24px",
       "mobileReference": "{space.4}",
       "mobileResolvedValue": "16px",
+      "allowedProps": [
+        "padding"
+      ],
       "description": "Khoảng đệm bên trong các khối card/panel chuẩn"
     },
     {
@@ -1117,6 +1240,9 @@ export const SEMANTIC_SPACINGS: Record<SemanticSpacingGroup, SemanticSpacingToke
       "resolvedValue": "16px",
       "mobileReference": "{space.3}",
       "mobileResolvedValue": "12px",
+      "allowedProps": [
+        "gap"
+      ],
       "description": "Khoảng cách giữa các ô trong lưới KPI, lưới thẻ token hoặc danh sách card"
     }
   ]
@@ -1146,7 +1272,7 @@ export const SEMANTIC_TYPOGRAPHY: Record<SemanticTypographyGroup, SemanticTypogr
       "mobileResolved": {
         "fontSize": "40px"
       },
-      "description": "Wordmark thương hiệu (THEN-CHOT) hoặc tiêu đề nhận diện siêu hẹp viết in hoa"
+      "description": "Wordmark thương hiệu (Rural-Safe) hoặc tiêu đề nhận diện siêu hẹp viết in hoa"
     },
     {
       "group": "display",
@@ -1191,7 +1317,7 @@ export const SEMANTIC_TYPOGRAPHY: Record<SemanticTypographyGroup, SemanticTypogr
         "lineHeight": "100%",
         "letterSpacing": "0.35em"
       },
-      "description": "Khẩu hiệu thương hiệu giãn chữ rộng (ví dụ: THEN CÀI XÓM ẤP đặt trên thanh ngang brand.primary)"
+      "description": "Khẩu hiệu thương hiệu giãn chữ rộng (ví dụ: RURAL PUBLIC ORDER PORTAL đặt trên thanh ngang brand.primary)"
     }
   ],
   "heading": [
@@ -1508,6 +1634,17 @@ export const COMPONENT_TOKENS: Record<ComponentTokenGroup, ComponentToken[]> = {
     },
     {
       "group": "button",
+      "name": "outline-bg-hover",
+      "token": "button.outline-bg-hover",
+      "cssVar": "--comp-button-outline-bg-hover",
+      "reference": "{surface.muted}",
+      "primitiveRef": "{neutral.100}",
+      "resolvedValue": "#F1F0F4",
+      "type": "color",
+      "description": "Nền nút viền khi di chuột"
+    },
+    {
+      "group": "button",
       "name": "outline-fg",
       "token": "button.outline-fg",
       "cssVar": "--comp-button-outline-fg",
@@ -1530,6 +1667,17 @@ export const COMPONENT_TOKENS: Record<ComponentTokenGroup, ComponentToken[]> = {
     },
     {
       "group": "button",
+      "name": "outline-border-hover",
+      "token": "button.outline-border-hover",
+      "cssVar": "--comp-button-outline-border-hover",
+      "reference": "{border.strong}",
+      "primitiveRef": "{neutral.500}",
+      "resolvedValue": "#6E6B73",
+      "type": "color",
+      "description": "Viền nút phụ khi di chuột"
+    },
+    {
+      "group": "button",
       "name": "danger-bg",
       "token": "button.danger-bg",
       "cssVar": "--comp-button-danger-bg",
@@ -1549,6 +1697,39 @@ export const COMPONENT_TOKENS: Record<ComponentTokenGroup, ComponentToken[]> = {
       "resolvedValue": "#B91C1C",
       "type": "color",
       "description": "Chữ và icon trên nút cảnh báo"
+    },
+    {
+      "group": "button",
+      "name": "danger-border",
+      "token": "button.danger-border",
+      "cssVar": "--comp-button-danger-border",
+      "reference": "{status.danger-fg}",
+      "primitiveRef": "{red.700}",
+      "resolvedValue": "#B91C1C",
+      "type": "color",
+      "description": "Viền nút cảnh báo"
+    },
+    {
+      "group": "button",
+      "name": "danger-bg-hover",
+      "token": "button.danger-bg-hover",
+      "cssVar": "--comp-button-danger-bg-hover",
+      "reference": "{status.danger-solid-bg}",
+      "primitiveRef": "{red.700}",
+      "resolvedValue": "#B91C1C",
+      "type": "color",
+      "description": "Nền nút cảnh báo khi di chuột"
+    },
+    {
+      "group": "button",
+      "name": "danger-fg-hover",
+      "token": "button.danger-fg-hover",
+      "cssVar": "--comp-button-danger-fg-hover",
+      "reference": "{text.inverse}",
+      "primitiveRef": "{neutral.0}",
+      "resolvedValue": "#FFFFFF",
+      "type": "color",
+      "description": "Chữ nút cảnh báo khi di chuột"
     },
     {
       "group": "button",
@@ -1582,6 +1763,28 @@ export const COMPONENT_TOKENS: Record<ComponentTokenGroup, ComponentToken[]> = {
       "resolvedValue": "12px",
       "type": "space",
       "description": "Khoảng đệm dọc bên trong nút"
+    },
+    {
+      "group": "button",
+      "name": "sm-padding-x",
+      "token": "button.sm-padding-x",
+      "cssVar": "--comp-button-sm-padding-x",
+      "reference": "{space.3}",
+      "primitiveRef": "{space.3}",
+      "resolvedValue": "12px",
+      "type": "space",
+      "description": "Khoảng đệm ngang nút cỡ nhỏ"
+    },
+    {
+      "group": "button",
+      "name": "sm-padding-y",
+      "token": "button.sm-padding-y",
+      "cssVar": "--comp-button-sm-padding-y",
+      "reference": "{space.2}",
+      "primitiveRef": "{space.2}",
+      "resolvedValue": "8px",
+      "type": "space",
+      "description": "Khoảng đệm dọc nút cỡ nhỏ"
     },
     {
       "group": "button",
@@ -1708,6 +1911,28 @@ export const COMPONENT_TOKENS: Record<ComponentTokenGroup, ComponentToken[]> = {
     },
     {
       "group": "badge",
+      "name": "neutral-bg",
+      "token": "badge.neutral-bg",
+      "cssVar": "--comp-badge-neutral-bg",
+      "reference": "{surface.muted}",
+      "primitiveRef": "{neutral.100}",
+      "resolvedValue": "#F1F0F4",
+      "type": "color",
+      "description": "Nền nhãn trung tính / đếm số lượng"
+    },
+    {
+      "group": "badge",
+      "name": "neutral-fg",
+      "token": "badge.neutral-fg",
+      "cssVar": "--comp-badge-neutral-fg",
+      "reference": "{text.primary}",
+      "primitiveRef": "{neutral.900}",
+      "resolvedValue": "#292727",
+      "type": "color",
+      "description": "Chữ nhãn trung tính"
+    },
+    {
+      "group": "badge",
       "name": "radius",
       "token": "badge.radius",
       "cssVar": "--comp-badge-radius",
@@ -1716,6 +1941,28 @@ export const COMPONENT_TOKENS: Record<ComponentTokenGroup, ComponentToken[]> = {
       "resolvedValue": "2px",
       "type": "borderRadius",
       "description": "Bo góc sắc cạnh cho nhãn trạng thái"
+    },
+    {
+      "group": "badge",
+      "name": "padding-x",
+      "token": "badge.padding-x",
+      "cssVar": "--comp-badge-padding-x",
+      "reference": "{space.2}",
+      "primitiveRef": "{space.2}",
+      "resolvedValue": "8px",
+      "type": "space",
+      "description": "Khoảng đệm ngang nhãn trạng thái"
+    },
+    {
+      "group": "badge",
+      "name": "padding-y",
+      "token": "badge.padding-y",
+      "cssVar": "--comp-badge-padding-y",
+      "reference": "{space.1}",
+      "primitiveRef": "{space.1}",
+      "resolvedValue": "4px",
+      "type": "space",
+      "description": "Khoảng đệm dọc nhãn trạng thái"
     }
   ],
   "input": [
@@ -1773,6 +2020,39 @@ export const COMPONENT_TOKENS: Record<ComponentTokenGroup, ComponentToken[]> = {
       "resolvedValue": "#0E7C6B",
       "type": "color",
       "description": "Viền khi ô nhập liệu đang được focus"
+    },
+    {
+      "group": "input",
+      "name": "border-error",
+      "token": "input.border-error",
+      "cssVar": "--comp-input-border-error",
+      "reference": "{status.danger-fg}",
+      "primitiveRef": "{red.700}",
+      "resolvedValue": "#B91C1C",
+      "type": "color",
+      "description": "Viền ô nhập liệu khi có lỗi kiểm tra"
+    },
+    {
+      "group": "input",
+      "name": "bg-disabled",
+      "token": "input.bg-disabled",
+      "cssVar": "--comp-input-bg-disabled",
+      "reference": "{surface.muted}",
+      "primitiveRef": "{neutral.100}",
+      "resolvedValue": "#F1F0F4",
+      "type": "color",
+      "description": "Nền ô nhập liệu khi bị vô hiệu hóa"
+    },
+    {
+      "group": "input",
+      "name": "fg-disabled",
+      "token": "input.fg-disabled",
+      "cssVar": "--comp-input-fg-disabled",
+      "reference": "{text.muted}",
+      "primitiveRef": "{neutral.500}",
+      "resolvedValue": "#6E6B73",
+      "type": "color",
+      "description": "Chữ ô nhập liệu khi bị vô hiệu hóa"
     },
     {
       "group": "input",
@@ -1880,11 +2160,22 @@ export const COMPONENT_TOKENS: Record<ComponentTokenGroup, ComponentToken[]> = {
       "name": "padding",
       "token": "card.padding",
       "cssVar": "--comp-card-padding",
-      "reference": "{space.6}",
+      "reference": "{layout.card-padding}",
       "primitiveRef": "{space.6}",
       "resolvedValue": "24px",
       "type": "space",
       "description": "Khoảng đệm nội dung trong card"
+    },
+    {
+      "group": "card",
+      "name": "padding-sm",
+      "token": "card.padding-sm",
+      "cssVar": "--comp-card-padding-sm",
+      "reference": "{space.4}",
+      "primitiveRef": "{space.4}",
+      "resolvedValue": "16px",
+      "type": "space",
+      "description": "Khoảng đệm gọn bên trong card kích thước nhỏ"
     }
   ],
   "table": [
@@ -1909,6 +2200,17 @@ export const COMPONENT_TOKENS: Record<ComponentTokenGroup, ComponentToken[]> = {
       "resolvedValue": "#292727",
       "type": "color",
       "description": "Chữ tiêu đề cột bảng dữ liệu"
+    },
+    {
+      "group": "table",
+      "name": "header-border",
+      "token": "table.header-border",
+      "cssVar": "--comp-table-header-border",
+      "reference": "{border.default}",
+      "primitiveRef": "{neutral.300}",
+      "resolvedValue": "#D1CFD7",
+      "type": "color",
+      "description": "Đường kẻ dưới hàng tiêu đề cột bảng"
     },
     {
       "group": "table",
@@ -1953,6 +2255,61 @@ export const COMPONENT_TOKENS: Record<ComponentTokenGroup, ComponentToken[]> = {
       "resolvedValue": "2px",
       "type": "borderRadius",
       "description": "Bo góc khung bao bảng"
+    },
+    {
+      "group": "table",
+      "name": "cell-padding-x",
+      "token": "table.cell-padding-x",
+      "cssVar": "--comp-table-cell-padding-x",
+      "reference": "{space.4}",
+      "primitiveRef": "{space.4}",
+      "resolvedValue": "16px",
+      "type": "space",
+      "description": "Khoảng đệm ngang bên trong ô bảng"
+    },
+    {
+      "group": "table",
+      "name": "cell-padding-y",
+      "token": "table.cell-padding-y",
+      "cssVar": "--comp-table-cell-padding-y",
+      "reference": "{space.3}",
+      "primitiveRef": "{space.3}",
+      "resolvedValue": "12px",
+      "type": "space",
+      "description": "Khoảng đệm dọc bên trong ô bảng"
+    },
+    {
+      "group": "table",
+      "name": "empty-padding-y",
+      "token": "table.empty-padding-y",
+      "cssVar": "--comp-table-empty-padding-y",
+      "reference": "{space.8}",
+      "primitiveRef": "{space.8}",
+      "resolvedValue": "32px",
+      "type": "space",
+      "description": "Khoảng đệm dọc cho ô trạng thái bảng rỗng"
+    },
+    {
+      "group": "table",
+      "name": "empty-padding-x",
+      "token": "table.empty-padding-x",
+      "cssVar": "--comp-table-empty-padding-x",
+      "reference": "{space.6}",
+      "primitiveRef": "{space.6}",
+      "resolvedValue": "24px",
+      "type": "space",
+      "description": "Khoảng đệm ngang cho ô trạng thái bảng rỗng"
+    },
+    {
+      "group": "table",
+      "name": "empty-gap",
+      "token": "table.empty-gap",
+      "cssVar": "--comp-table-empty-gap",
+      "reference": "{space.2}",
+      "primitiveRef": "{space.2}",
+      "resolvedValue": "8px",
+      "type": "space",
+      "description": "Khoảng cách giữa tiêu đề và mô tả trong trạng thái bảng rỗng"
     }
   ],
   "expand-card": [
@@ -2342,6 +2699,428 @@ export const COMPONENT_TOKENS: Record<ComponentTokenGroup, ComponentToken[]> = {
       "resolvedValue": "#0E7C6B",
       "type": "color",
       "description": "Viền focus truy cập bàn phím cho từng vạch và mục trong tooltip"
+    }
+  ],
+  "site-header": [
+    {
+      "group": "site-header",
+      "name": "bg",
+      "token": "site-header.bg",
+      "cssVar": "--comp-site-header-bg",
+      "reference": "{surface.default}",
+      "primitiveRef": "{neutral.0}",
+      "resolvedValue": "#FFFFFF",
+      "type": "color",
+      "description": "Nền chính của thanh header và mega-menu"
+    },
+    {
+      "group": "site-header",
+      "name": "nav-bg",
+      "token": "site-header.nav-bg",
+      "cssVar": "--comp-site-header-nav-bg",
+      "reference": "{surface.muted}",
+      "primitiveRef": "{neutral.100}",
+      "resolvedValue": "#F1F0F4",
+      "type": "color",
+      "description": "Nền dải điều hướng 6 nhóm nghiệp vụ và tiêu đề nhóm mega-menu"
+    },
+    {
+      "group": "site-header",
+      "name": "nav-fg",
+      "token": "site-header.nav-fg",
+      "cssVar": "--comp-site-header-nav-fg",
+      "reference": "{text.primary}",
+      "primitiveRef": "{neutral.900}",
+      "resolvedValue": "#292727",
+      "type": "color",
+      "description": "Màu chữ mặc định của mục điều hướng, nút phụ và tiêu đề"
+    },
+    {
+      "group": "site-header",
+      "name": "nav-hover-bg",
+      "token": "site-header.nav-hover-bg",
+      "cssVar": "--comp-site-header-nav-hover-bg",
+      "reference": "{surface.default}",
+      "primitiveRef": "{neutral.0}",
+      "resolvedValue": "#FFFFFF",
+      "type": "color",
+      "description": "Nền mục điều hướng khi hover hoặc đang mở mega-menu"
+    },
+    {
+      "group": "site-header",
+      "name": "nav-active-fg",
+      "token": "site-header.nav-active-fg",
+      "cssVar": "--comp-site-header-nav-active-fg",
+      "reference": "{text.brand}",
+      "primitiveRef": "{teal.700}",
+      "resolvedValue": "#095A4E",
+      "type": "color",
+      "description": "Màu chữ nhấn thương hiệu khi mục điều hướng hoặc nút đang active/hover"
+    },
+    {
+      "group": "site-header",
+      "name": "nav-accent",
+      "token": "site-header.nav-accent",
+      "cssVar": "--comp-site-header-nav-accent",
+      "reference": "{brand.primary}",
+      "primitiveRef": "{teal.500}",
+      "resolvedValue": "#0E7C6B",
+      "type": "color",
+      "description": "Thanh gạch chân active và viền nhấn thương hiệu của header/mega-menu"
+    },
+    {
+      "group": "site-header",
+      "name": "border",
+      "token": "site-header.border",
+      "cssVar": "--comp-site-header-border",
+      "reference": "{border.subtle}",
+      "primitiveRef": "{neutral.200}",
+      "resolvedValue": "#E4E2E8",
+      "type": "color",
+      "description": "Viền mảnh phân tách giữa các vùng trong header và popover"
+    },
+    {
+      "group": "site-header",
+      "name": "border-scrolled",
+      "token": "site-header.border-scrolled",
+      "cssVar": "--comp-site-header-border-scrolled",
+      "reference": "{border.default}",
+      "primitiveRef": "{neutral.300}",
+      "resolvedValue": "#D1CFD7",
+      "type": "color",
+      "description": "Viền rõ hơn của thanh điều hướng khi cuộn trang hoặc nút mobile"
+    },
+    {
+      "group": "site-header",
+      "name": "backdrop-bg",
+      "token": "site-header.backdrop-bg",
+      "cssVar": "--comp-site-header-backdrop-bg",
+      "reference": "{surface.overlay}",
+      "primitiveRef": "{neutral.1000}",
+      "resolvedValue": "#000000",
+      "type": "color",
+      "description": "Lớp phủ làm mờ nền phía sau khi mở mega-menu"
+    },
+    {
+      "group": "site-header",
+      "name": "control-hover-bg",
+      "token": "site-header.control-hover-bg",
+      "cssVar": "--comp-site-header-control-hover-bg",
+      "reference": "{surface.muted}",
+      "primitiveRef": "{neutral.100}",
+      "resolvedValue": "#F1F0F4",
+      "type": "color",
+      "description": "Nền nút tiện ích (thông báo, hỗ trợ, đăng nhập, menu mobile) khi hover"
+    },
+    {
+      "group": "site-header",
+      "name": "control-active-bg",
+      "token": "site-header.control-active-bg",
+      "cssVar": "--comp-site-header-control-active-bg",
+      "reference": "{brand.primary-subtle}",
+      "primitiveRef": "{teal.100}",
+      "resolvedValue": "#D9F2ED",
+      "type": "color",
+      "description": "Nền nhấn nhẹ khi nút thông báo, liên kết mega-menu hoặc mục mobile đang mở/hover"
+    },
+    {
+      "group": "site-header",
+      "name": "badge-bg",
+      "token": "site-header.badge-bg",
+      "cssVar": "--comp-site-header-badge-bg",
+      "reference": "{brand.accent}",
+      "primitiveRef": "{amber.500}",
+      "resolvedValue": "#E8A33D",
+      "type": "color",
+      "description": "Nền huy hiệu đếm số thông báo chưa đọc trên nút chuông"
+    },
+    {
+      "group": "site-header",
+      "name": "badge-fg",
+      "token": "site-header.badge-fg",
+      "cssVar": "--comp-site-header-badge-fg",
+      "reference": "{text.on-accent}",
+      "primitiveRef": "{neutral.900}",
+      "resolvedValue": "#292727",
+      "type": "color",
+      "description": "Màu chữ số đếm thông báo chưa đọc trên nền badge-bg"
+    },
+    {
+      "group": "site-header",
+      "name": "panel-card-bg",
+      "token": "site-header.panel-card-bg",
+      "cssVar": "--comp-site-header-panel-card-bg",
+      "reference": "{surface.canvas}",
+      "primitiveRef": "{neutral.50}",
+      "resolvedValue": "#F8F7FA",
+      "type": "color",
+      "description": "Nền thẻ nổi bật, item thông báo và card accordion mobile bên trong header"
+    },
+    {
+      "group": "site-header",
+      "name": "link-fg",
+      "token": "site-header.link-fg",
+      "cssVar": "--comp-site-header-link-fg",
+      "reference": "{text.body}",
+      "primitiveRef": "{neutral.700}",
+      "resolvedValue": "#403E42",
+      "type": "color",
+      "description": "Màu chữ liên kết danh mục bên trong mega-menu và mobile drawer"
+    },
+    {
+      "group": "site-header",
+      "name": "desc-fg",
+      "token": "site-header.desc-fg",
+      "cssVar": "--comp-site-header-desc-fg",
+      "reference": "{text.muted}",
+      "primitiveRef": "{neutral.500}",
+      "resolvedValue": "#6E6B73",
+      "type": "color",
+      "description": "Màu chữ mô tả phụ trong thẻ nổi bật mega-menu"
+    },
+    {
+      "group": "site-header",
+      "name": "subbar-bg",
+      "token": "site-header.subbar-bg",
+      "cssVar": "--comp-site-header-subbar-bg",
+      "reference": "{surface.brand-bar}",
+      "primitiveRef": "{teal.700}",
+      "resolvedValue": "#095A4E",
+      "type": "color",
+      "description": "Nền thanh phụ (thông tin chung + tin chạy hoặc breadcrumb) ngay dưới thanh điều hướng: màu thương hiệu ở Sáng, màu tối trung tính ở Tối"
+    },
+    {
+      "group": "site-header",
+      "name": "subbar-fg",
+      "token": "site-header.subbar-fg",
+      "cssVar": "--comp-site-header-subbar-fg",
+      "reference": "{text.on-brand-bar}",
+      "primitiveRef": "{neutral.0}",
+      "resolvedValue": "#FFFFFF",
+      "type": "color",
+      "description": "Màu chữ trắng chính trên thanh phụ nền thương hiệu (địa điểm, mục tin chạy, tên trang hiện tại trong breadcrumb)"
+    },
+    {
+      "group": "site-header",
+      "name": "subbar-muted-fg",
+      "token": "site-header.subbar-muted-fg",
+      "cssVar": "--comp-site-header-subbar-muted-fg",
+      "reference": "{text.on-brand-bar-muted}",
+      "primitiveRef": "{neutral.300}",
+      "resolvedValue": "#D1CFD7",
+      "type": "color",
+      "description": "Màu chữ xám nhạt phụ trên thanh phụ nền thương hiệu (nhiệt độ, đồng hồ GMT+7, các node breadcrumb trước đó và dấu ngăn)"
+    },
+    {
+      "group": "site-header",
+      "name": "subbar-active-fg",
+      "token": "site-header.subbar-active-fg",
+      "cssVar": "--comp-site-header-subbar-active-fg",
+      "reference": "{text.on-brand-bar-accent}",
+      "primitiveRef": "{amber.300}",
+      "resolvedValue": "#F5C469",
+      "type": "color",
+      "description": "Màu chữ nhấn khi hover tin chạy trên thanh phụ nền thương hiệu"
+    },
+    {
+      "group": "site-header",
+      "name": "subbar-border",
+      "token": "site-header.subbar-border",
+      "cssVar": "--comp-site-header-subbar-border",
+      "reference": "{border.on-brand-bar}",
+      "primitiveRef": "{teal.500}",
+      "resolvedValue": "#0E7C6B",
+      "type": "color",
+      "description": "Viền đáy và vạch phân tách mảnh trên thanh phụ nền thương hiệu"
+    },
+    {
+      "group": "site-header",
+      "name": "focus-ring",
+      "token": "site-header.focus-ring",
+      "cssVar": "--comp-site-header-focus-ring",
+      "reference": "{border.focus}",
+      "primitiveRef": "{teal.500}",
+      "resolvedValue": "#0E7C6B",
+      "type": "color",
+      "description": "Viền focus truy cập bàn phím cho mọi điều khiển trong header"
+    },
+    {
+      "group": "site-header",
+      "name": "radius",
+      "token": "site-header.radius",
+      "cssVar": "--comp-site-header-radius",
+      "reference": "{borderRadius.md}",
+      "primitiveRef": "{borderRadius.md}",
+      "resolvedValue": "4px",
+      "type": "borderRadius",
+      "description": "Bo góc chuẩn của popover thông báo, thẻ nổi bật và card mobile"
+    },
+    {
+      "group": "site-header",
+      "name": "radius-sm",
+      "token": "site-header.radius-sm",
+      "cssVar": "--comp-site-header-radius-sm",
+      "reference": "{borderRadius.sm}",
+      "primitiveRef": "{borderRadius.sm}",
+      "resolvedValue": "2px",
+      "type": "borderRadius",
+      "description": "Bo góc nhỏ cho logo link, item thông báo, link mega-menu và banner"
+    },
+    {
+      "group": "site-header",
+      "name": "padding-x",
+      "token": "site-header.padding-x",
+      "cssVar": "--comp-site-header-padding-x",
+      "reference": "{layout.page-x}",
+      "primitiveRef": "{space.6}",
+      "resolvedValue": "24px",
+      "type": "space",
+      "description": "Khoảng đệm ngang hai bên lưới 12 cột và mobile drawer"
+    },
+    {
+      "group": "site-header",
+      "name": "gap",
+      "token": "site-header.gap",
+      "cssVar": "--comp-site-header-gap",
+      "reference": "{proximity.inline}",
+      "primitiveRef": "{space.2}",
+      "resolvedValue": "8px",
+      "type": "space",
+      "description": "Khoảng cách cột lưới 12 cột và khoảng cách giữa các liên kết/nút"
+    }
+  ],
+  "site-footer": [
+    {
+      "group": "site-footer",
+      "name": "bg",
+      "token": "site-footer.bg",
+      "cssVar": "--comp-site-footer-bg",
+      "reference": "{surface.default}",
+      "primitiveRef": "{neutral.0}",
+      "resolvedValue": "#FFFFFF",
+      "type": "color",
+      "description": "Nền tổng thể của chân trang cổng thông tin"
+    },
+    {
+      "group": "site-footer",
+      "name": "border-top",
+      "token": "site-footer.border-top",
+      "cssVar": "--comp-site-footer-border-top",
+      "reference": "{brand.primary}",
+      "primitiveRef": "{teal.500}",
+      "resolvedValue": "#0E7C6B",
+      "type": "color",
+      "description": "Đường viền nhấn màu thương hiệu ở mép trên footer"
+    },
+    {
+      "group": "site-footer",
+      "name": "divider",
+      "token": "site-footer.divider",
+      "cssVar": "--comp-site-footer-divider",
+      "reference": "{border.subtle}",
+      "primitiveRef": "{neutral.200}",
+      "resolvedValue": "#E4E2E8",
+      "type": "color",
+      "description": "Đường kẻ phân tách tiêu đề cột liên kết và metadata bản quyền"
+    },
+    {
+      "group": "site-footer",
+      "name": "heading-fg",
+      "token": "site-footer.heading-fg",
+      "cssVar": "--comp-site-footer-heading-fg",
+      "reference": "{text.primary}",
+      "primitiveRef": "{neutral.900}",
+      "resolvedValue": "#292727",
+      "type": "color",
+      "description": "Màu chữ tiêu đề của 3 cột điều hướng chân trang"
+    },
+    {
+      "group": "site-footer",
+      "name": "link-fg",
+      "token": "site-footer.link-fg",
+      "cssVar": "--comp-site-footer-link-fg",
+      "reference": "{text.body}",
+      "primitiveRef": "{neutral.700}",
+      "resolvedValue": "#403E42",
+      "type": "color",
+      "description": "Màu chữ mặc định của các liên kết chân trang"
+    },
+    {
+      "group": "site-footer",
+      "name": "link-hover-bg",
+      "token": "site-footer.link-hover-bg",
+      "cssVar": "--comp-site-footer-link-hover-bg",
+      "reference": "{brand.primary-subtle}",
+      "primitiveRef": "{teal.100}",
+      "resolvedValue": "#D9F2ED",
+      "type": "color",
+      "description": "Nền nhấn nhẹ khi di chuột qua liên kết chân trang"
+    },
+    {
+      "group": "site-footer",
+      "name": "link-hover-fg",
+      "token": "site-footer.link-hover-fg",
+      "cssVar": "--comp-site-footer-link-hover-fg",
+      "reference": "{text.brand}",
+      "primitiveRef": "{teal.700}",
+      "resolvedValue": "#095A4E",
+      "type": "color",
+      "description": "Màu chữ thương hiệu khi di chuột qua liên kết chân trang"
+    },
+    {
+      "group": "site-footer",
+      "name": "focus-ring",
+      "token": "site-footer.focus-ring",
+      "cssVar": "--comp-site-footer-focus-ring",
+      "reference": "{border.focus}",
+      "primitiveRef": "{teal.500}",
+      "resolvedValue": "#0E7C6B",
+      "type": "color",
+      "description": "Viền focus truy cập bàn phím cho logo và liên kết chân trang"
+    },
+    {
+      "group": "site-footer",
+      "name": "radius-sm",
+      "token": "site-footer.radius-sm",
+      "cssVar": "--comp-site-footer-radius-sm",
+      "reference": "{borderRadius.sm}",
+      "primitiveRef": "{borderRadius.sm}",
+      "resolvedValue": "2px",
+      "type": "borderRadius",
+      "description": "Bo góc nhỏ của vùng nhấn logo chân trang"
+    },
+    {
+      "group": "site-footer",
+      "name": "padding-x",
+      "token": "site-footer.padding-x",
+      "cssVar": "--comp-site-footer-padding-x",
+      "reference": "{layout.page-x}",
+      "primitiveRef": "{space.6}",
+      "resolvedValue": "24px",
+      "type": "space",
+      "description": "Khoảng đệm ngang hai bên lưới 12 cột của footer"
+    },
+    {
+      "group": "site-footer",
+      "name": "padding-y",
+      "token": "site-footer.padding-y",
+      "cssVar": "--comp-site-footer-padding-y",
+      "reference": "{layout.page-y}",
+      "primitiveRef": "{space.8}",
+      "resolvedValue": "32px",
+      "type": "space",
+      "description": "Khoảng đệm dọc trên/dưới của lưới nội dung footer"
+    },
+    {
+      "group": "site-footer",
+      "name": "gap",
+      "token": "site-footer.gap",
+      "cssVar": "--comp-site-footer-gap",
+      "reference": "{proximity.inline}",
+      "primitiveRef": "{space.2}",
+      "resolvedValue": "8px",
+      "type": "space",
+      "description": "Khoảng cách cột lưới và khoảng cách giữa các liên kết trong cột"
     }
   ]
 };

@@ -2,12 +2,22 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "THEN-CHOT | Cổng An Ninh Thông Minh (SecurityGate)",
+  title: "Rural-Safe | Rural Public Order Portal & Community Security System",
   description:
-    "Hệ thống kiểm soát và giám sát cổng an ninh thông minh THEN-CHOT — THEN CÀI XÓM ẤP",
+    "Rural Public Order Portal and Commune-Level Community Security Team Management System (Rural-Safe)",
+  icons: {
+    icon: [
+      {
+        url: "/brand/rural-safe-favicon.svg",
+        type: "image/svg+xml",
+      },
+    ],
+    shortcut: "/brand/rural-safe-favicon.svg",
+    apple: "/brand/rural-safe-favicon.svg",
+  },
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var k='then-chot-theme';var s=localStorage.getItem(k);var t=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var k='rural-safe-theme';var s=localStorage.getItem(k);var t=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();`;
 
 export default function RootLayout({
   children,

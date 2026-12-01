@@ -13,9 +13,15 @@ on:
       - "frontend/**"
       - "!frontend/apps/mobile/**"
       - ".github/workflows/frontend.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build-and-lint:
+  static-checks:
+    name: Lint, Tokens & Typecheck
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -29,18 +35,89 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Install Dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Lint Monorepo
+      - name: Lint Monorepo & Check Design Tokens
         run: npm run lint
 
-      # Mở comment khi dự án có viết unit test
-      # - name: Run Tests
-      #   run: npm run test
+      - name: Typecheck Workspaces
+        run: npm run typecheck
+
+  unit-tests:
+    name: Unit & Component Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Unit & Component Tests with Coverage
+        run: npm run test:coverage
+
+      - name: Upload Coverage Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-unit-coverage
+          path: |
+            frontend/packages/ui/coverage
+            frontend/apps/web/coverage
+          retention-days: 7
+
+  build-and-e2e:
+    name: Build, Layout Smoke & WCAG A11y
+    runs-on: ubuntu-latest
+    needs: [static-checks, unit-tests]
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
 
       - name: Build Web Application
         env:
           NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL || 'http://localhost:8080' }}
         run: npm run build -- --filter=web
+
+      - name: Install Playwright Chromium
+        run: npx --workspace=web playwright install --with-deps chromium
+
+      - name: Run UI Smoke & WCAG Accessibility Tests
+        run: npm run test:ui
+
+      - name: Upload Playwright Report on Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: frontend/apps/web/playwright-report
+          retention-days: 7
