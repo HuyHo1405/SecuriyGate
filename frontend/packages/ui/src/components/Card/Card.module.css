@@ -1,0 +1,107 @@
+.card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  container-type: inline-size;
+  background-color: var(--comp-card-bg);
+  border: var(--border-width-1) solid var(--comp-card-border);
+  border-radius: var(--comp-card-radius);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-stack-md);
+}
+
+.variantDefault {
+  background-color: var(--comp-card-bg);
+}
+
+.variantSubtle {
+  background-color: var(--comp-card-bg-subtle);
+}
+
+.paddingNone {
+  padding: var(--space-0);
+}
+
+.paddingSm {
+  padding: var(--comp-card-padding-sm);
+}
+
+.paddingMd {
+  padding: var(--comp-card-padding);
+}
+
+.accentTopAccent {
+  border-top: var(--border-width-4) solid var(--comp-card-accent-top);
+}
+
+.accentTopPrimary {
+  border-top: var(--border-width-4) solid var(--comp-card-accent-primary);
+}
+
+.accentLeftAccent {
+  border-left: var(--border-width-4) solid var(--comp-card-accent-top);
+}
+
+.accentLeftPrimary {
+  border-left: var(--border-width-4) solid var(--comp-card-accent-primary);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-proximity-inline) var(--space-proximity-stack-sm);
+  min-width: 0;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-tight);
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  color: var(--text-primary);
+  margin: var(--space-0);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  margin: var(--space-0);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.headerAction {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-stack-sm);
+}
+
+.footer {
+  min-width: 0;
+  padding-top: var(--space-proximity-stack-sm);
+  border-top: var(--border-width-1) solid var(--comp-card-border);
+}
+
+@container (max-width: 420px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .headerAction {
+    width: 100%;
+  }
+}

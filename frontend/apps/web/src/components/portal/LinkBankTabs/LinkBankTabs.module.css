@@ -1,0 +1,128 @@
+.card {
+  width: 100%;
+  background-color: var(--surface-default);
+  border: var(--border-width-1) solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-layout-card-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-stack-md);
+  min-width: 0;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-proximity-inline);
+}
+
+.cardTitle {
+  margin: var(--space-0);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  border-left: var(--border-width-4) solid var(--brand-primary);
+  padding-left: var(--space-proximity-inline);
+}
+
+.tabList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-proximity-inline);
+}
+
+.tabBtn {
+  padding: var(--space-proximity-inline) var(--space-proximity-stack-sm);
+  border-radius: var(--radius-md);
+  border: var(--border-width-1) solid var(--border-subtle);
+  background-color: var(--surface-canvas);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-none);
+  min-height: 34px;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.tabBtn:hover {
+  background-color: var(--surface-muted);
+  color: var(--text-primary);
+}
+
+.tabBtnActive {
+  background-color: var(--brand-primary);
+  color: var(--text-on-brand);
+  border-color: var(--brand-primary);
+}
+
+.tabBtnActive:hover {
+  background-color: var(--brand-primary-hover);
+  color: var(--text-on-brand);
+  border-color: var(--brand-primary-hover);
+}
+
+.linkGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-proximity-inline);
+}
+
+.agencyLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-proximity-tight);
+  padding: var(--space-proximity-inline) var(--space-proximity-stack-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-canvas);
+  border: var(--border-width-1) solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  text-decoration: none;
+  min-width: 0;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.agencyLink:hover {
+  background-color: var(--brand-primary-subtle);
+  color: var(--text-brand);
+  border-color: var(--brand-primary);
+}
+
+.agencyIcon {
+  color: var(--text-brand);
+  flex-shrink: 0;
+}
+
+.agencyName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tabBtn:focus-visible,
+.agencyLink:focus-visible {
+  outline: var(--border-width-2) solid var(--border-focus);
+  outline-offset: var(--space-proximity-tight);
+}
+
+@media (max-width: 900px) {
+  .linkGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .linkGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

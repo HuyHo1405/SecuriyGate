@@ -20,9 +20,15 @@ Desktop.ini
 # Environment variables & Secrets (Tuyệt đối không push file .env chứa mật khẩu)
 .env
 .env.local
-.env.*.local
+.env.*
+!.env.example
 *.pem
 *.key
+
+# Mobile Keys & Certificates (Flutter Android/iOS)
+*.keystore
+*.jks
+key.properties
 
 # Logs
 *.log
@@ -31,7 +37,25 @@ logs/
 # Build artifacts (được quản lý thêm ở từng subfolder)
 target/
 build/
+dist/
 .next/
 out/
 node_modules/
 .dart_tool/
+.turbo/
+
+# Python & AI Research
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.pt
+*.onnx
+*.engine
+*.tflite
+*.weights
+
+# Temporary & Cache files
+tmp/
+/tmp/

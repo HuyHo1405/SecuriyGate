@@ -1,0 +1,31 @@
+{
+  "site-header": {
+    "bg": { "value": "{surface.default}", "type": "color", "description": "Nền chính của thanh header và mega-menu" },
+    "nav-bg": { "value": "{surface.muted}", "type": "color", "description": "Nền dải điều hướng 6 nhóm nghiệp vụ và tiêu đề nhóm mega-menu" },
+    "nav-fg": { "value": "{text.primary}", "type": "color", "description": "Màu chữ mặc định của mục điều hướng, nút phụ và tiêu đề" },
+    "nav-hover-bg": { "value": "{surface.default}", "type": "color", "description": "Nền mục điều hướng khi hover hoặc đang mở mega-menu" },
+    "nav-active-fg": { "value": "{text.brand}", "type": "color", "description": "Màu chữ nhấn thương hiệu khi mục điều hướng hoặc nút đang active/hover" },
+    "nav-accent": { "value": "{brand.primary}", "type": "color", "description": "Thanh gạch chân active và viền nhấn thương hiệu của header/mega-menu" },
+    "border": { "value": "{border.subtle}", "type": "color", "description": "Viền mảnh phân tách giữa các vùng trong header và popover" },
+    "border-scrolled": { "value": "{border.default}", "type": "color", "description": "Viền rõ hơn của thanh điều hướng khi cuộn trang hoặc nút mobile" },
+    "backdrop-bg": { "value": "{surface.overlay}", "type": "color", "description": "Lớp phủ làm mờ nền phía sau khi mở mega-menu" },
+    "control-hover-bg": { "value": "{surface.muted}", "type": "color", "description": "Nền nút tiện ích (thông báo, hỗ trợ, đăng nhập, menu mobile) khi hover" },
+    "control-active-bg": { "value": "{brand.primary-subtle}", "type": "color", "description": "Nền nhấn nhẹ khi nút thông báo, liên kết mega-menu hoặc mục mobile đang mở/hover" },
+    "badge-bg": { "value": "{brand.accent}", "type": "color", "description": "Nền huy hiệu đếm số thông báo chưa đọc trên nút chuông" },
+    "badge-fg": { "value": "{text.on-accent}", "type": "color", "description": "Màu chữ số đếm thông báo chưa đọc trên nền badge-bg" },
+    "panel-card-bg": { "value": "{surface.canvas}", "type": "color", "description": "Nền thẻ nổi bật, item thông báo và card accordion mobile bên trong header" },
+    "link-fg": { "value": "{text.body}", "type": "color", "description": "Màu chữ liên kết danh mục bên trong mega-menu và mobile drawer" },
+    "desc-fg": { "value": "{text.muted}", "type": "color", "description": "Màu chữ mô tả phụ trong thẻ nổi bật mega-menu" },
+    "subbar-bg": { "value": "{surface.brand-bar}", "type": "color", "description": "Nền thanh phụ (thông tin chung + tin chạy hoặc breadcrumb) ngay dưới thanh điều hướng: màu thương hiệu ở Sáng, màu tối trung tính ở Tối" },
+    "subbar-fg": { "value": "{text.on-brand-bar}", "type": "color", "description": "Màu chữ trắng chính trên thanh phụ nền thương hiệu (địa điểm, mục tin chạy, tên trang hiện tại trong breadcrumb)" },
+    "subbar-muted-fg": { "value": "{text.on-brand-bar-muted}", "type": "color", "description": "Màu chữ xám nhạt phụ trên thanh phụ nền thương hiệu (nhiệt độ, đồng hồ GMT+7, các node breadcrumb trước đó và dấu ngăn)" },
+    "subbar-active-fg": { "value": "{text.on-brand-bar-accent}", "type": "color", "description": "Màu chữ nhấn khi hover tin chạy trên thanh phụ nền thương hiệu" },
+    "subbar-border": { "value": "{border.on-brand-bar}", "type": "color", "description": "Viền đáy và vạch phân tách mảnh trên thanh phụ nền thương hiệu" },
+    "focus-ring": { "value": "{border.focus}", "type": "color", "description": "Viền focus truy cập bàn phím cho mọi điều khiển trong header" },
+    "radius": { "value": "{borderRadius.md}", "type": "borderRadius", "description": "Bo góc chuẩn của popover thông báo, thẻ nổi bật và card mobile" },
+    "radius-sm": { "value": "{borderRadius.sm}", "type": "borderRadius", "description": "Bo góc nhỏ cho logo link, item thông báo, link mega-menu và banner" },
+    "padding-x": { "value": "{layout.page-x}", "type": "space", "description": "Khoảng đệm ngang hai bên lưới 12 cột và mobile drawer" },
+    "gap": { "value": "{proximity.inline}", "type": "space", "description": "Khoảng cách cột lưới 12 cột và khoảng cách giữa các liên kết/nút" }
+  }
+}
+
