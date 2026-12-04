@@ -1,0 +1,51 @@
+.text {
+  margin: var(--space-0);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tonePrimary {
+  color: var(--text-primary);
+}
+
+.toneBody {
+  color: var(--text-body);
+}
+
+.toneMuted {
+  color: var(--text-muted);
+}
+
+.toneBrand {
+  color: var(--text-brand);
+}
+
+.toneInverse {
+  color: var(--text-inverse);
+}
+
+.toneSuccess {
+  color: var(--status-success-fg);
+}
+
+.toneWarning {
+  color: var(--status-warning-fg);
+}
+
+.toneDanger {
+  color: var(--status-danger-fg);
+}
+
+.toneInfo {
+  color: var(--status-info-fg);
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wrapAnywhere {
+  overflow-wrap: anywhere;
+}

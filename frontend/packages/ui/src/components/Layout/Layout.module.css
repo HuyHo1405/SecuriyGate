@@ -1,0 +1,93 @@
+.stack {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dirRow {
+  flex-direction: row;
+}
+
+.dirColumn {
+  flex-direction: column;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.gapNone {
+  gap: var(--space-0);
+}
+
+.gapInline {
+  gap: var(--space-proximity-inline);
+}
+
+.gapStackSm {
+  gap: var(--space-proximity-stack-sm);
+}
+
+.gapStackMd {
+  gap: var(--space-proximity-stack-md);
+}
+
+.gapGridGap {
+  gap: var(--space-layout-grid-gap);
+}
+
+.gapSectionGap {
+  gap: var(--space-layout-section-gap);
+}
+
+.alignStretch {
+  align-items: stretch;
+}
+
+.alignStart {
+  align-items: flex-start;
+}
+
+.alignCenter {
+  align-items: center;
+}
+
+.alignEnd {
+  align-items: flex-end;
+}
+
+.justifyStart {
+  justify-content: flex-start;
+}
+
+.justifyCenter {
+  justify-content: center;
+}
+
+.justifyEnd {
+  justify-content: flex-end;
+}
+
+.justifyBetween {
+  justify-content: space-between;
+}
+
+.container {
+  width: 100%;
+  min-width: 0;
+  margin: var(--space-0) auto;
+  padding-left: var(--space-layout-page-x);
+  padding-right: var(--space-layout-page-x);
+}
+
+.sizeNarrow {
+  max-width: 680px;
+}
+
+.sizeDefault {
+  max-width: 1200px;
+}
+
+.sizeWide {
+  max-width: var(--breakpoint-wide);
+}

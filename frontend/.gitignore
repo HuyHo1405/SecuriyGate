@@ -8,12 +8,19 @@ node_modules/
 
 # Testing
 coverage/
+test-results/
+playwright-report/
+blob-report/
 
-# Next.js build output
+# Next.js & TypeScript build output
 .next/
 out/
 build/
 dist/
+*.tsbuildinfo
+
+# Vercel
+.vercel
 
 # Flutter & Mobile
 apps/mobile/.dart_tool/

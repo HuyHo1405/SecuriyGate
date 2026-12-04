@@ -1,50 +1,123 @@
 import React from "react";
+import { SiteFooter, SiteHeader } from "@/components/navigation";
+import {
+  CategoryTileGrid,
+  HeroNewsSection,
+  LinkBankTabs,
+  PORTAL_BANNER_SLIDES,
+  PORTAL_CATEGORY_TILES,
+  PORTAL_FEATURED_ARTICLE,
+  PORTAL_LATEST_NEWS,
+  PORTAL_LINK_BANK_TABS,
+  PORTAL_NEW_DOCUMENTS,
+  PORTAL_NOTICES,
+  PORTAL_PHOTOS,
+  PORTAL_SECONDARY_ARTICLES,
+  PORTAL_TTHC_BANNERS,
+  PORTAL_TTHC_LIST,
+  PORTAL_VIDEOS,
+  PORTAL_WORK_SCHEDULE,
+  PhotoGalleryStrip,
+  PortalBannerSlider,
+  SidebarListWidget,
+  SidebarTabbedWidget,
+  TTHCBannerLinks,
+  VideoStrip,
+} from "@/components/portal";
+import styles from "./HomePage.module.css";
 
 export default function HomePage() {
   return (
-    <main style={{ padding: "2.5rem 2rem", maxWidth: "1200px", margin: "0 auto" }}>
-      <header style={{ marginBottom: "3rem" }}>
-        <div style={{ display: "inline-block", padding: "0.35rem 0.85rem", borderRadius: "9999px", background: "rgba(6, 182, 212, 0.15)", color: "#06b6d4", fontSize: "0.85rem", fontWeight: 600, marginBottom: "0.75rem" }}>
-          SEP490 Capstone Project
-        </div>
-        <h1 style={{ fontSize: "2.5rem", fontWeight: 700, letterSpacing: "-0.025em", background: "linear-gradient(135deg, #ffffff 0%, #94a3b8 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-          Security Gate Management Portal
+    <div className="portal-shell">
+      <SiteHeader />
+
+      <main className={styles.main}>
+        <h1 id="home-hero-title" className={styles.srOnly}>
+          Cổng thông tin Xã &amp; Điều phối Chốt An ninh Rural-Safe
         </h1>
-        <p style={{ color: "var(--text-muted)", fontSize: "1.1rem", marginTop: "0.5rem" }}>
-          Hệ thống giám sát và điều khiển cổng an ninh thông minh đa nền tảng
-        </p>
-      </header>
 
-      <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.5rem", marginBottom: "3rem" }}>
-        <div className="glass-panel" style={{ padding: "1.5rem" }}>
-          <div style={{ color: "#38bdf8", fontSize: "0.9rem", fontWeight: 600 }}>TRẠNG THÁI HỆ THỐNG</div>
-          <div style={{ fontSize: "1.85rem", fontWeight: 700, margin: "0.5rem 0", color: "#10b981" }}>Hoạt động bình thường</div>
-          <p style={{ color: "var(--text-muted)", fontSize: "0.875rem" }}>Kết nối Backend API, IoT Gateway & Dịch vụ nhận diện biển số</p>
+        <div className={styles.bentoGrid}>
+          <div className={styles.slotBanner}>
+            <PortalBannerSlider slides={PORTAL_BANNER_SLIDES} />
+          </div>
+
+          <div className={styles.slotHeroNews}>
+            <HeroNewsSection
+              featured={PORTAL_FEATURED_ARTICLE}
+              articles={PORTAL_SECONDARY_ARTICLES}
+            />
+          </div>
+
+          <aside
+            aria-label="Tin mới cập nhật"
+            className={styles.slotLatestNews}
+          >
+            <SidebarListWidget
+              id="tin-moi-cap-nhat"
+              title="Tin mới cập nhật"
+              variant="simpleList"
+              items={PORTAL_LATEST_NEWS}
+              moreHref="/#giam-sat-cong"
+            />
+          </aside>
+
+          <aside
+            aria-label="Thông báo - Thư mời"
+            className={styles.slotNotices}
+          >
+            <SidebarListWidget
+              id="thong-bao-thu-moi"
+              title="Thông báo - Thư mời"
+              variant="textOnly"
+              items={PORTAL_NOTICES}
+              pageSize={3}
+            />
+          </aside>
+
+          <div className={styles.slotCategories}>
+            <CategoryTileGrid tiles={PORTAL_CATEGORY_TILES} />
+          </div>
+
+          <div className={styles.slotPhotos}>
+            <PhotoGalleryStrip photos={PORTAL_PHOTOS} />
+          </div>
+
+          <aside
+            aria-label="Thủ tục hành chính"
+            className={styles.slotTthc}
+          >
+            <TTHCBannerLinks
+              title="Thủ tục hành chính"
+              moreHref="/#danh-muc-niem-yet-tthc"
+              items={PORTAL_TTHC_BANNERS}
+              listings={PORTAL_TTHC_LIST.slice(0, 2)}
+            />
+          </aside>
+
+          <div className={styles.slotVideos}>
+            <VideoStrip videos={PORTAL_VIDEOS} />
+          </div>
+
+          <aside
+            aria-label="Lịch công tác và văn bản mới"
+            className={styles.slotScheduleDocs}
+          >
+            <SidebarTabbedWidget
+              id="lich-cong-tac"
+              heading="Lịch công tác & Văn bản"
+              scheduleItems={PORTAL_WORK_SCHEDULE}
+              schedulePageSize={3}
+              documentItems={PORTAL_NEW_DOCUMENTS}
+            />
+          </aside>
+
+          <div className={styles.slotLinkBank}>
+            <LinkBankTabs tabs={PORTAL_LINK_BANK_TABS} />
+          </div>
         </div>
+      </main>
 
-        <div className="glass-panel" style={{ padding: "1.5rem" }}>
-          <div style={{ color: "#a855f7", fontSize: "0.9rem", fontWeight: 600 }}>CỔNG TRỰC THỜI GIAN THỰC</div>
-          <div style={{ fontSize: "1.85rem", fontWeight: 700, margin: "0.5rem 0" }}>Cổng A - Làn xe vào</div>
-          <p style={{ color: "var(--text-muted)", fontSize: "0.875rem" }}>Camera RTSP online • RFID Reader sẵn sàng • Barie đóng</p>
-        </div>
-
-        <div className="glass-panel" style={{ padding: "1.5rem" }}>
-          <div style={{ color: "#f59e0b", fontSize: "0.9rem", fontWeight: 600 }}>LƯỢT RA/VÀO HÔM NAY</div>
-          <div style={{ fontSize: "1.85rem", fontWeight: 700, margin: "0.5rem 0" }}>1,248</div>
-          <p style={{ color: "var(--text-muted)", fontSize: "0.875rem" }}>99.2% xác thực tự động hợp lệ qua thẻ RFID & OCR biển số</p>
-        </div>
-      </section>
-
-      <section className="glass-panel" style={{ padding: "2rem" }}>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 600, marginBottom: "1rem" }}>Kiến Trúc Monorepo (Turborepo)</h2>
-        <ul style={{ listStyle: "none", display: "grid", gap: "0.75rem", color: "var(--text-muted)" }}>
-          <li>🌐 <strong>apps/web:</strong> Ứng dụng Quản trị Web (Next.js 14 App Router)</li>
-          <li>📱 <strong>apps/mobile:</strong> Ứng dụng Di động Client & Bảo vệ tuần tra (Flutter)</li>
-          <li>🎨 <strong>packages/ui:</strong> Thư viện UI Components tái sử dụng (@repo/ui)</li>
-          <li>⚡ <strong>packages/typescript-config:</strong> Cấu hình TypeScript tập trung (@repo/typescript-config)</li>
-          <li>🔍 <strong>packages/eslint-config:</strong> Quy chuẩn Linter đồng bộ (@repo/eslint-config)</li>
-        </ul>
-      </section>
-    </main>
+      <SiteFooter />
+    </div>
   );
 }

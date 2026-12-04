@@ -1,0 +1,143 @@
+.bannerShell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 5;
+  min-height: 220px;
+  max-height: 380px;
+  border-radius: var(--radius-xl);
+  border: var(--border-width-1) solid var(--border-subtle);
+  background-color: var(--surface-muted);
+  overflow: hidden;
+}
+
+.slideTrack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slideLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 550ms ease-in-out;
+}
+
+.slideLayerActive {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.slideLink {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slideLink:focus-visible {
+  outline: var(--border-width-2) solid var(--border-focus);
+  outline-offset: var(--space-0);
+}
+
+.bannerImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.arrowBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  border: var(--border-width-1) solid var(--border-subtle);
+  background-color: var(--surface-default);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.arrowPrev {
+  left: var(--space-proximity-stack-sm);
+}
+
+.arrowNext {
+  right: var(--space-proximity-stack-sm);
+}
+
+.arrowBtn:hover {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--text-on-brand);
+}
+
+.dots {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-proximity-stack-sm);
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-proximity-inline);
+  padding: var(--space-proximity-tight) var(--space-proximity-inline);
+  border-radius: var(--radius-full);
+  background-color: var(--surface-default);
+  border: var(--border-width-1) solid var(--border-subtle);
+}
+
+.dotBtn {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  border: var(--border-width-1) solid var(--border-strong);
+  background-color: var(--surface-muted);
+  cursor: pointer;
+  transition: width 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.dotBtnActive {
+  width: 24px;
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.arrowBtn:focus-visible,
+.dotBtn:focus-visible {
+  outline: var(--border-width-2) solid var(--border-focus);
+  outline-offset: var(--space-proximity-tight);
+}
+
+@media (max-width: 640px) {
+  .bannerShell {
+    aspect-ratio: 16 / 9;
+    min-height: 180px;
+    max-height: 240px;
+  }
+
+  .arrowBtn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideLayer,
+  .dotBtn {
+    transition: none;
+  }
+}

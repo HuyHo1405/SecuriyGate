@@ -1,0 +1,358 @@
+.proseColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-layout-section-gap);
+  min-width: 0;
+  width: 100%;
+}
+
+.sectionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-stack-md);
+  min-width: 0;
+}
+
+.sectionHeading {
+  margin: var(--space-0);
+  scroll-margin-top: 112px;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.blocksStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-stack-md);
+}
+
+.paragraph {
+  margin: var(--space-0);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+}
+
+.subheading {
+  margin: var(--space-proximity-inline) var(--space-0) var(--space-0);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.unorderedList,
+.orderedList {
+  margin: var(--space-0);
+  padding-left: var(--space-proximity-visual-to-copy);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-inline);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+}
+
+.listItem {
+  padding-left: var(--space-proximity-tight);
+}
+
+.quote {
+  margin: var(--space-0);
+  padding: var(--space-proximity-stack-md) var(--space-proximity-visual-to-copy);
+  background-color: var(--surface-default);
+  border: var(--border-width-1) solid var(--border-subtle);
+  border-left: var(--border-width-4) solid var(--brand-primary);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-inline);
+}
+
+.quoteText {
+  margin: var(--space-0);
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: var(--font-size-lg);
+  font-style: italic;
+  line-height: var(--line-height-normal);
+}
+
+.quoteAttribution {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.calloutWrap {
+  width: 100%;
+}
+
+.calloutContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-stack-sm);
+}
+
+.calloutTitle {
+  margin: var(--space-0);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.calloutBody {
+  margin: var(--space-0);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-layout-grid-gap);
+  padding-top: var(--space-proximity-inline);
+  border-top: var(--border-width-1) solid var(--border-subtle);
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-tight);
+}
+
+.metricValue {
+  color: var(--text-brand);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.metricLabel {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+}
+
+.figure {
+  margin: var(--space-0);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-inline);
+}
+
+.figureButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: var(--space-0);
+  border: var(--border-width-1) solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-muted);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.figureFrame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.figureImg {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 240ms ease;
+}
+
+.figureButton:hover .figureImg {
+  transform: scale(1.02);
+}
+
+.zoomHint {
+  position: absolute;
+  right: var(--space-proximity-stack-sm);
+  bottom: var(--space-proximity-stack-sm);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-default);
+  border: var(--border-width-1) solid var(--border-subtle);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.figcaption {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-stack-sm);
+}
+
+.faqItem {
+  background-color: var(--surface-default);
+  border: var(--border-width-1) solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-proximity-stack-sm) var(--space-proximity-stack-md);
+}
+
+.faqSummary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-proximity-inline);
+  cursor: pointer;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqQuestion {
+  flex: 1;
+}
+
+.faqChevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 160ms ease;
+}
+
+.faqItem[open] .faqChevron {
+  transform: rotate(180deg);
+}
+
+.faqAnswer {
+  margin: var(--space-proximity-stack-sm) var(--space-0) var(--space-0);
+  padding-top: var(--space-proximity-stack-sm);
+  border-top: var(--border-width-1) solid var(--border-subtle);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+.modalRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-layout-card-padding);
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--surface-overlay);
+  opacity: 0.78;
+}
+
+.modalCard {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  width: 100%;
+  background-color: var(--surface-default);
+  border: var(--border-width-1) solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-proximity-stack-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-stack-sm);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-proximity-inline);
+}
+
+.modalCaption {
+  margin: var(--space-0);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.modalCloseBtn {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  border: var(--border-width-1) solid var(--border-default);
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.modalCloseBtn:hover {
+  background-color: var(--surface-muted);
+}
+
+.modalImageFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--surface-muted);
+}
+
+.modalImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.figureButton:focus-visible,
+.faqSummary:focus-visible,
+.modalCloseBtn:focus-visible {
+  outline: var(--border-width-2) solid var(--border-focus);
+  outline-offset: var(--space-proximity-tight);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 767px) {
+  .sectionHeading {
+    font-size: var(--font-size-xl);
+  }
+
+  .metricsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

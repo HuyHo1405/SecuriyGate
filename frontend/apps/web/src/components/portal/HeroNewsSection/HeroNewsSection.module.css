@@ -1,0 +1,206 @@
+.card {
+  width: 100%;
+  height: 100%;
+  background-color: var(--surface-default);
+  border: var(--border-width-1) solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-layout-card-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-stack-md);
+  min-width: 0;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-proximity-inline);
+}
+
+.cardTitle {
+  margin: var(--space-0);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  border-left: var(--border-width-4) solid var(--brand-primary);
+  padding-left: var(--space-proximity-inline);
+}
+
+.moreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-proximity-tight);
+  color: var(--text-brand);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+}
+
+.moreLink:hover {
+  text-decoration: underline;
+}
+
+.featuredBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-stack-sm);
+  min-width: 0;
+}
+
+.featuredVisual {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 240px;
+  background-color: var(--surface-muted);
+  border: var(--border-width-1) solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-0);
+  overflow: hidden;
+}
+
+.featuredImage {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featuredVisual:hover .featuredImage {
+  transform: scale(1.04);
+}
+
+.featuredMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-proximity-stack-sm);
+  flex-wrap: wrap;
+}
+
+.metaDate {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-proximity-tight);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.featuredTitle {
+  margin: var(--space-0);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.featuredLink {
+  color: var(--text-primary);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.featuredLink:hover {
+  color: var(--text-brand);
+  text-decoration: underline;
+}
+
+.featuredExcerpt {
+  margin: var(--space-0);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+.articleList {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  border-top: var(--border-width-1) solid var(--border-subtle);
+}
+
+.articleItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-proximity-stack-sm);
+  padding-block: var(--space-proximity-stack-sm);
+  border-bottom: var(--border-width-1) solid var(--border-subtle);
+  min-width: 0;
+}
+
+.articleItem:last-child {
+  border-bottom: none;
+  padding-bottom: var(--space-0);
+}
+
+.articleThumb {
+  position: relative;
+  display: block;
+  width: 96px;
+  height: 64px;
+  flex-shrink: 0;
+  background-color: var(--surface-muted);
+  border: var(--border-width-1) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.articleThumbImg {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 220ms ease;
+}
+
+.articleItem:hover .articleThumbImg {
+  transform: scale(1.04);
+}
+
+.articleBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-tight);
+  min-width: 0;
+  flex: 1;
+}
+
+.articleTitle {
+  margin: var(--space-0);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.articleLink {
+  color: var(--text-primary);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.articleLink:hover {
+  color: var(--text-brand);
+  text-decoration: underline;
+}
+
+.articleDate {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.moreLink:focus-visible,
+.featuredVisual:focus-visible,
+.featuredLink:focus-visible,
+.articleLink:focus-visible {
+  outline: var(--border-width-2) solid var(--border-focus);
+  outline-offset: var(--space-proximity-tight);
+}
+

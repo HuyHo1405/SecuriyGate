@@ -1,0 +1,126 @@
+.panel {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: var(--border-width-1) solid var(--border-default);
+  background-color: var(--surface-canvas);
+  display: flex;
+  flex-direction: column;
+}
+
+.trigger {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: none;
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  padding: var(--space-proximity-stack-sm) var(--space-proximity-stack-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-proximity-inline) var(--space-proximity-stack-sm);
+  flex-wrap: wrap;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.trigger:hover {
+  background-color: var(--surface-muted);
+}
+
+.trigger:focus-visible {
+  outline: var(--border-width-2) solid var(--border-focus);
+  outline-offset: var(--space-0);
+}
+
+.triggerLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-proximity-inline);
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 auto;
+}
+
+.triggerRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-proximity-inline);
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.filePath {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.body {
+  padding: var(--space-proximity-stack-md);
+  border-top: var(--border-width-1) solid var(--border-default);
+  background-color: var(--surface-default);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-stack-sm);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-proximity-inline);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.codeMono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.cellStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-eyebrow-to-title);
+  min-width: 0;
+}
+
+.badgeRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-proximity-inline);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.summaryStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-proximity-inline) var(--space-proximity-stack-sm);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.summaryBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-proximity-stack-sm);
+  min-width: 0;
+}

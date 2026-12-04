@@ -1,0 +1,115 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-proximity-inline);
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--comp-button-padding-y) var(--comp-button-padding-x);
+  border-radius: var(--comp-button-radius);
+  border: var(--border-width-1) solid transparent;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-none);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:focus-visible {
+  outline: var(--border-width-2) solid var(--comp-button-focus-ring);
+  outline-offset: var(--space-1);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sizeSm {
+  padding: var(--comp-button-sm-padding-y) var(--comp-button-sm-padding-x);
+}
+
+.sizeMd {
+  padding: var(--comp-button-padding-y) var(--comp-button-padding-x);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.variantPrimary {
+  background-color: var(--comp-button-primary-bg);
+  color: var(--comp-button-primary-fg);
+  border-color: var(--comp-button-primary-bg);
+}
+
+.variantPrimary:hover:not(:disabled) {
+  background-color: var(--comp-button-primary-bg-hover);
+  border-color: var(--comp-button-primary-bg-hover);
+}
+
+.variantAccent {
+  background-color: var(--comp-button-accent-bg);
+  color: var(--comp-button-accent-fg);
+  border-color: var(--comp-button-accent-bg);
+}
+
+.variantAccent:hover:not(:disabled) {
+  background-color: var(--comp-button-accent-bg-hover);
+  border-color: var(--comp-button-accent-bg-hover);
+}
+
+.variantOutline {
+  background-color: var(--comp-button-outline-bg);
+  color: var(--comp-button-outline-fg);
+  border-color: var(--comp-button-outline-border);
+}
+
+.variantOutline:hover:not(:disabled) {
+  background-color: var(--comp-button-outline-bg-hover);
+  border-color: var(--comp-button-outline-border-hover);
+}
+
+.variantDanger {
+  background-color: var(--comp-button-danger-bg);
+  color: var(--comp-button-danger-fg);
+  border-color: var(--comp-button-danger-border);
+}
+
+.variantDanger:hover:not(:disabled) {
+  background-color: var(--comp-button-danger-bg-hover);
+  color: var(--comp-button-danger-fg-hover);
+  border-color: var(--comp-button-danger-bg-hover);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.spinner {
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: var(--radius-full);
+  border: var(--border-width-2) solid currentColor;
+  border-right-color: transparent;
+  flex-shrink: 0;
+  animation: btn-spin 0.7s linear infinite;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
